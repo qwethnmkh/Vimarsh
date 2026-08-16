@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Documentation Made easy</title>
+        <style>
+    /* ==================== MAIN LAYOUT ==================== */
+    body {
+        background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+        margin: 0;
+        padding: 20px;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .maincontainer { 
+        max-width: 1100px; 
+        margin: 30px auto; 
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ==================== TOOLBAR ==================== */
+    .tools { 
+        background: #1e2937;
+        padding: 16px 20px;
+        display: flex; 
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        border-bottom: 1px solid #334155;
+    }
+
+    .tool { 
+        padding: 10px 16px;
+        cursor: pointer; 
+        border: none;
+        border-radius: 8px;
+        background: #334155;
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+
+    .tool:hover {
+        background: #475569;
+        transform: translateY(-2px);
+    }
+
+    .tool.clicked {
+        background: #f59e0b;
+        color: white;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Input fields in toolbar */
+    input[type="text"], input[type="number"] {
+        padding: 8px 12px;
+        border: 1px solid #475569;
+        border-radius: 6px;
+        background: #334155;
+        color: white;
+        width: 140px;
+    }
+
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+    /* ==================== EDITOR AREA ==================== */
+    .textArea { 
+        min-height: 520px;
+        padding: 30px;
+        font-size: 1.1rem;
+        line-height: 1.75;
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        background: #fafcff;
+        resize: none;
+        outline: none;
+        box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* ==================== PREVIEW AREA ==================== */
+    .preview { 
+        background: #ffffff;
+        padding: 40px;
+        min-height: 520px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    /* ==================== TITLE ==================== */
+    h1.title {
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+        background: linear-gradient(to right, #1e40af, #3b82f6);
+        color: white;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+      /* Core Text Formatting Spans */
+        .bold-span { color: rgb(216, 162, 60); font-weight: bold; }
+        .italic-span { color: #56b6c2; font-style: italic; }
+        .underline-span { color: #c678dd; text-decoration: underline; }
+        .code-span { color: #e06c75; background: #eaeaea; padding: 2px 4px; border-radius: 3px; }
+        .color-span { color: #e5c07b; font-weight: bold; } 
+        .size-span { color: #98c379; font-weight: bold; } 
+        .highlight-span { color: #000; background-color: #e5c07b; padding: 2px 4px; border-radius: 3px; }
+
+        /* Structural Spans */
+        .h1-span { color: #d19a66; font-weight: bold; font-size: 1.1em; }
+        .list-span { color: #61afef; font-weight: bold; }
+        .line-span { color: #abb2bf; text-decoration: line-through; }
+
+        /* Custom Block Spans */
+        .note-span { 
+            color: #d19a66; 
+            background: #fdf6e3; 
+            padding: 1px 4px; 
+            border-radius: 3px; 
+            font-weight: bold; 
+            border-left: 2px solid #d19a66; 
+        }
+        .funfact-span { 
+            color: #61afef; 
+            background: #e6f7ff; 
+            padding: 1px 4px; 
+            border-radius: 3px; 
+            font-weight: bold; 
+            border-left: 2px solid #61afef; 
+        }
+        .warning-span { 
+            color: #e06c75; 
+            background: #fbebed; 
+            padding: 1px 4px; 
+            border-radius: 3px; 
+            font-weight: bold; 
+            border-left: 2px solid #e06c75; 
+        }
+
+        /* Table Spans */
+        .table-span { 
+            color: #c678dd; 
+            font-family: monospace; 
+            background: #fafafa; 
+            padding: 1px 3px; 
+            border-radius: 2px; 
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+
+</style>
+    </head>
+    <body>
+        <div class="maincontainer">
+            <div class="first">
+                <h1 class="title">Available Technology Stacks</h1>
+                <div id="technologies">
+                </div>
+            </div>
+            <div class="second hidden">
+                <h1 class="title" id="show-current-technology"></h1>
+                <h1 class="title">Documentation Made Easy</h1>
+                <div class="tools">
+                    <button class="tool" id="bold">B</button>
+                    <button class="tool" id="italic">I</button>
+                    <button class="tool" id="underline">U</button>
+                    <div id="colordiv">
+                        <input type="text" id="colorname" placeholder="Colour name or code, #000">
+                        <button class="tool" id="color">Colourize</button>
+                    </div>
+                    <div id="fontsizediv">
+                        <input type="text" id="fontsize" placeholder="Insert the size e.g., 27">
+                        <button class="tool" id="setfont">Set Font</button>
+                    </div>
+                    <button class="tool" id="codeblock">&lt \{} &gt</button>
+                    <button class="tool" id="h1">h1</button>
+                    <button class="tool" id="ol">Num-List</button>
+                    <button class="tool" id="ul">Dot-List</button>
+                    <div id="highlightdiv">
+                        <input type="text" id="highlightColor" placeholder="Add a colour to highlight">
+                        <button class="tool" id="highlight">Highlight</button>
+                    </div>
+                    <button class="tool" id="note">Note</button>
+                    <button class="tool" id="funfact">Fun Fact</button>
+                    <button class="tool" id="warning">Warning</button>
+                    <button class="tool" id="line">Add a line</button>
+                    
+                    <div class="table">
+                        <input type="number" id="table-rows" placeholder="Rows" min="1" value="2" style="width:50px;">
+                        <input type="number" id="table-cols" placeholder="Columns" min="1" value="2" style="width:50px;">
+                        <button class="tool" id="createtable">Insert Table</button>
+                    </div>
+                </div>
+                <div class="textArea" contenteditable="plaintext-only"></div>
+                <div class="preview"></div>
+            </div>
+        </div>
+        <script>
+            //===============================
+            //First container part
+            //===============================
+            const firstContainer = document.querySelector('.first');
+            const secondContainer = document.querySelector('.second');
+            const technologies = document.getElementById('technologies');
+            let selectedTechnology = '';
+
+            //===============================================
+            //Second container part
+            //================================================
+            const bold = document.getElementById('bold');
+            const italic = document.getElementById('italic');
+            const underline = document.getElementById('underline');
+            const colorname = document.getElementById('colorname');
+            const colourBtn = document.getElementById('color');
+            const fontSize = document.getElementById('fontsize');
+            const setfont = document.getElementById('setfont');
+            const codeblock = document.getElementById('codeblock');
+            const textArea = document.querySelector('.textArea');
+            const preview = document.querySelector('.preview');
+            const h1Btn = document.getElementById('h1');
+            const olBtn = document.getElementById('ol');
+            const ulBtn = document.getElementById('ul');
+            const highlightColor = document.getElementById('highlightColor');
+            const highlightBtn = document.getElementById('highlight');
+            const noteBtn = document.getElementById('note');
+            const funfactBtn = document.getElementById('funfact');
+            const warningBtn = document.getElementById('warning');
+            const lineBtn = document.getElementById('line');
+            const tableRows = document.getElementById('table-rows');
+            const tableCols = document.getElementById('table-cols');
+            const createTableBtn = document.getElementById('createtable');
+
+            // Normalized spacing matching configurations
+            const highlightRegex = /{highlight\s+[a-zA-Z0-9#]+?}/g;
+            const fontSizeReg = /{size\s+[0-9]+}/g;
+            const colorRegex = /{color\s+[a-zA-Z0-9#]+?}/g;
+            let showLivePreview = true;
+
+
+            document.addEventListener("DOMContentLoaded", () => {
+                showAvailableTechnologies();
+            })
+
+            technologies.addEventListener('click', (event) => {
+                const correctClick = event.target.closest(".techCard");
+                
+                if (correctClick) {
+                    selectedTechnology = correctClick.getAttribute("data-tech");
+                    firstContainer.classList.add('hidden');
+                    secondContainer.classList.remove('hidden');
+                    document.getElementById('show-current-technology').textContent = selectedTechnology;
+                }
+            })
+
+            async function showAvailableTechnologies() {
+                const requestToServer = await fetch("/api/get-techs");
+                const techs = await requestToServer.json();
+                
+                //Show the available technology lists
+                techs.forEach(tech => {
+                    const div = document.createElement('div');
+                    div.classList.add('techCard');
+                    div.textContent = tech;
+                    div.setAttribute('data-tech', tech);
+                    technologies.appendChild(div);
+                })
+            }
+
+            function getCaretCharacterOffsetWithin(element) {
+                let caretOffset = 0;
+                const sel = window.getSelection();
+                if (sel.rangeCount > 0) {
+                    const range = sel.getRangeAt(0);
+                    const preCaretRange = range.cloneRange();
+                    preCaretRange.selectNodeContents(element);
+                    preCaretRange.setEnd(range.endContainer, range.endOffset);
+                    caretOffset = preCaretRange.toString().length;
+                }
+                return caretOffset;
+            }
+
+            function setCaretPosition(element, offset) {
+                const range = document.createRange();
+                const sel = window.getSelection();
+                let currentOffset = 0;
+                let nodeToTarget = null;
+
+                function traverse(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        if (currentOffset + node.length >= offset) {
+                            nodeToTarget = node;
+                            return true;
+                        }
+                        currentOffset += node.length;
+                    } else {
+                        for (let i = 0; i < node.childNodes.length; i++) {
+                            if (traverse(node.childNodes[i])) return true;
+                        }
+                    }
+                    return false;
+                }
+
+                traverse(element);
+
+                if (nodeToTarget) {
+                    range.setStart(nodeToTarget, offset - currentOffset);
+                    range.collapse(true);
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                } else {
+                    range.selectNodeContents(element);
+                    range.collapse(false);
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+            }
+
+            textArea.addEventListener('input', (e) => {
+                if (e.inputType === "insertText" && e.data === " ") {
+                    if (showLivePreview) htmlConvertor(textArea.textContent);
+                    return;
+                }
+
+                renderLiveSpan();
+                if (showLivePreview) {
+                    htmlConvertor(textArea.textContent);
+                }
+            });
+            
+            textArea.addEventListener('keydown', (k) => {
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "b") {
+                    k.preventDefault(); bold.click();
+                }
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "i") {
+                    k.preventDefault(); italic.click();
+                }
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "u") {
+                    k.preventDefault(); underline.click();
+                }
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "/") {
+                    k.preventDefault(); codeblock.click();
+                }
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "p") {
+                    k.preventDefault(); colourBtn.click();
+                }
+                if ((k.ctrlKey || k.metaKey) && k.key.toLowerCase() === "s") {
+                    k.preventDefault(); setfont.click();
+                }
+            });
+
+            function applyFormatTag(openTag, closeTag) {
+                let selection = window.getSelection();
+                if (!selection.rangeCount) return;
+                
+                let range = selection.getRangeAt(0);
+                
+                if (selection.isCollapsed) {
+                    // Core Fix: Allow raw structural elements to write directly to caret positions
+                    let fallbackText = closeTag ? `${openTag}${closeTag}` : openTag;
+                    let textNode = document.createTextNode(fallbackText);
+                    range.insertNode(textNode);
+                    
+                    // Reposition cursor right into the middle of the formatting tags
+                    range.setStart(textNode, openTag.length);
+                    range.collapse(true);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                } else {
+                    let selectedText = range.toString();
+                    if (selectedText.includes(openTag) && selectedText.includes(closeTag)) {
+                        selectedText = selectedText.replaceAll(openTag, '').replaceAll(closeTag, '');
+                    } else {
+                        selectedText = `${openTag}${selectedText}${closeTag}`;
+                    }
+
+                    range.deleteContents();
+                    let newTextNode = document.createTextNode(selectedText);
+                    range.insertNode(newTextNode);
+                    
+                    selection.removeAllRanges();
+                }
+                
+                renderLiveSpan();
+                if (showLivePreview) {
+                    htmlConvertor(textArea.textContent);
+                }
+            }
+
+            bold.addEventListener('click', () => applyFormatTag('{b}', '{/b}'));
+            italic.addEventListener('click', () => applyFormatTag('{i}', '{/i}'));
+            underline.addEventListener('click', () => applyFormatTag('{u}', '{/u}'));
+            codeblock.addEventListener('click', () => applyFormatTag('{code}', '{/code}'));
+
+            colourBtn.addEventListener('click', () => {
+                if (colorname.value === '') {
+                    alert('Add a color name or code e.g, #000, red');
+                    return;
+                }
+                applyFormatTag(`{color ${colorname.value}}`, '{/color}');
+            });
+
+            setfont.addEventListener('click', () => {
+                if (fontSize.value === '') {
+                    alert('Add font size in px, e.g, 27');
+                    return;
+                }
+                applyFormatTag(`{size ${fontSize.value}}`, '{/size}');
+            });
+
+            h1Btn.addEventListener('click', () => applyFormatTag('{h1}', '{/h1}'));
+            olBtn.addEventListener('click', () => applyFormatTag('{ol}', '{/ol}'));
+            ulBtn.addEventListener('click', () => applyFormatTag('{ul}', '{/ul}'));
+
+            highlightBtn.addEventListener('click', () => {
+                if (highlightColor.value === '') {
+                    alert('Add a color to highlight, e.g., yellow, #ff0');
+                    return;
+                }
+                applyFormatTag(`{highlight ${highlightColor.value}}`, '{/highlight}');
+            });
+
+            noteBtn.addEventListener('click', () => applyFormatTag('{note}', '{/note}'));
+            funfactBtn.addEventListener('click', () => applyFormatTag('{funfact}', '{/funfact}'));
+            warningBtn.addEventListener('click', () => applyFormatTag('{warning}', '{/warning}'));
+            lineBtn.addEventListener('click', () => applyFormatTag('{line}', ''));
+
+            // Connected Table Generation Feature
+            createTableBtn.addEventListener('click', () => {
+                const rows = parseInt(tableRows.value) || 2;
+                const cols = parseInt(tableCols.value) || 2;
+                
+                let tableStructure = '\n{table}\n  {thread}\n    {tr}\n';
+                for (let j = 0; j < cols; j++) tableStructure += '      {th}Header{/th}\n';
+                tableStructure += '    {/tr}\n  {/thread}\n  {tbody}\n';
+                for (let i = 0; i < rows; i++) {
+                    tableStructure += '    {tr}\n';
+                    for (let j = 0; j < cols; j++) tableStructure += '      {td}Data{/td}\n';
+                    tableStructure += '    {/tr}\n';
+                }
+                tableStructure += '  {/tbody}\n{/table}\n';
+
+                let selection = window.getSelection();
+                if (!selection.rangeCount) return;
+                let range = selection.getRangeAt(0);
+                range.deleteContents();
+                range.insertNode(document.createTextNode(tableStructure));
+                
+                renderLiveSpan();
+                if (showLivePreview) htmlConvertor(textArea.textContent);
+            });
+
+            document.addEventListener('selectionchange', () => {
+                let selection = window.getSelection();
+                if (!textArea.contains(selection.anchorNode)) return;
+                if (!selection.rangeCount || selection.isCollapsed) {
+                    removeClicked();
+                    return;
+                }
+                inspectText(selection.toString());
+            });
+
+            function inspectText(selectedText) {
+                bold.classList.toggle('clicked', selectedText.includes("{b}") && selectedText.includes('{/b}'));
+                italic.classList.toggle('clicked', selectedText.includes("{i}") && selectedText.includes('{/i}'));
+                underline.classList.toggle('clicked', selectedText.includes("{u}") && selectedText.includes('{/u}'));
+                codeblock.classList.toggle('clicked', selectedText.includes("{code}") && selectedText.includes('{/code}'));
+                colourBtn.classList.toggle('clicked', colorRegex.test(selectedText) && selectedText.includes('{/color}'));
+                setfont.classList.toggle('clicked', fontSizeReg.test(selectedText) && selectedText.includes('{/size}'));
+                
+                h1Btn.classList.toggle('clicked', selectedText.includes("{h1}") && selectedText.includes('{/h1}'));
+                olBtn.classList.toggle('clicked', selectedText.includes("{ol}") && selectedText.includes('{/ol}'));
+                ulBtn.classList.toggle('clicked', selectedText.includes("{ul}") && selectedText.includes('{/ul}'));
+                highlightBtn.classList.toggle('clicked', highlightRegex.test(selectedText) && selectedText.includes('{/highlight}'));
+                noteBtn.classList.toggle('clicked', selectedText.includes("{note}") && selectedText.includes('{/note}'));
+                funfactBtn.classList.toggle('clicked', selectedText.includes("{funfact}") && selectedText.includes('{/funfact}'));
+                warningBtn.classList.toggle('clicked', selectedText.includes("{warning}") && selectedText.includes('{/warning}'));
+                lineBtn.classList.toggle('clicked', selectedText.includes("{line}"));
+            }
+
+            function removeClicked() {
+                bold.classList.remove('clicked');
+                italic.classList.remove('clicked');
+                underline.classList.remove('clicked');
+                codeblock.classList.remove('clicked');
+                colourBtn.classList.remove('clicked');
+                setfont.classList.remove('clicked');
+                h1Btn.classList.remove('clicked');
+                olBtn.classList.remove('clicked');
+                ulBtn.classList.remove('clicked');
+                highlightBtn.classList.remove('clicked');
+                noteBtn.classList.remove('clicked');
+                funfactBtn.classList.remove('clicked');
+                warningBtn.classList.remove('clicked');
+                lineBtn.classList.remove('clicked');
+            }
+                        
+
+            function codeHighlighter(element) {
+                let text = element.textContent || element.innerText || "";
+
+                if (!text) return text;
+
+                let tokens = {};
+                let counter = 0;
+
+                function save(str) {
+                    const id = `❖❖${counter++}❖❖`;
+                    tokens[id] = str;
+                    return id;
+                }
+
+                // 1. Mask regex literals first (this was your main issue)
+                text = text.replace(/\/[^\/\n\\]*(?:\\.[^\/\n\\]*)*\/[gimsuy]*/g, match => 
+                    save(`<span class="code-string">${match}</span>`));
+
+                // 2. Mask strings
+                text = text.replace(/(["'`])([\s\S]*?)\1/g, match => 
+                    save(`<span class="code-string">${match}</span>`));
+
+                // 3. Escape HTML entities
+                text = text.replace(/&/g, () => save('<span class="code-operator">&amp;</span>'))
+                        .replace(/</g, () => save('<span class="code-operator">&lt;</span>'))
+                        .replace(/>/g, () => save('<span class="code-operator">&gt;</span>'));
+
+                // 4. Keywords
+                text = text.replace(/\b(let|var|const|function|class|def|console|return|if|else|for|while|await|async|new|true|false|null|undefined)\b/g, 
+                    m => save(`<span class="code-keyword">${m}</span>`));
+
+                // 5. Functions
+                text = text.replace(/\b([a-zA-Z_]\w*)\s*(?=\()/g, 
+                    m => save(`<span class="code-function">${m}</span>`));
+
+                // 6. Variables (less aggressive)
+                text = text.replace(/\b([a-zA-Z_]\w*)\b/g, 
+                    m => save(`<span class="code-variable">${m}</span>`));
+
+                // 7. Operators
+                text = text.replace(/([+\-=!|%^~(){}\[\]\\.,;:<>/?@#&$*]+)/g, 
+                    m => save(`<span class="code-operator">${m}</span>`));
+
+                // 8. Restore tokens (longest first)
+                Object.keys(tokens)
+                    .sort((a, b) => b.length - a.length)
+                    .forEach(id => {
+                        text = text.split(id).join(tokens[id]);
+                    });
+
+                return text;
+            }
+
+
+          function renderLiveSpan() {
+            let savedCaretOffset = getCaretCharacterOffsetWithin(textArea);
+            
+            // textContent safely grabs the raw characters, stripping any accidental DOM injection
+            let freshText = textArea.textContent;
+
+            // ==========================================
+            // 1. THE MASK: Protect Literal Characters
+            // ==========================================
+            freshText = freshText.replace(/&/g, "&&aammpp;")
+                                .replace(/</g, "&&lltt;")
+                                .replace(/>/g, "&&ggtt;");
+
+            // ==========================================
+            // 2. THE BUILD: Core Formatting & Tags
+            // ==========================================
+            // Core inline text formatting
+            freshText = freshText.replaceAll('{b}', `<span class="bold-span">{b}</span>`)
+                                .replaceAll('{/b}', `<span class="bold-span">{/b}</span>`)
+                                .replaceAll('{i}', `<span class="italic-span">{i}</span>`)
+                                .replaceAll("{/i}", `<span class="italic-span">{/i}</span>`)
+                                .replaceAll('{u}', `<span class="underline-span">{u}</span>`)
+                                .replaceAll("{/u}", `<span class="underline-span">{/u}</span>`)
+                                .replaceAll('{code}', `<span class="code-span">{code}</span>`)
+                                .replaceAll('{/code}', `<span class="code-span">{/code}</span>`)
+                                .replaceAll('{/color}', `<span class="color-span">{/color}</span>`)
+                                .replaceAll('{/size}', `<span class="size-span">{/size}</span>`)
+                                .replaceAll('{/highlight}', `<span class="highlight-span">{/highlight}</span>`);
+
+            // Headings and Lists
+            freshText = freshText.replaceAll('{h1}', `<span class="h1-span">{h1}</span>`)
+                                .replaceAll('{/h1}', `<span class="h1-span">{/h1}</span>`)
+                                .replaceAll('{ol}', `<span class="list-span">{ol}</span>`)
+                                .replaceAll('{/ol}', `<span class="list-span">{/ol}</span>`)
+                                .replaceAll('{ul}', `<span class="list-span">{ul}</span>`)
+                                .replaceAll('{/ul}', `<span class="list-span">{/ul}</span>`)
+                                .replaceAll('{li}', `<span class="list-span">{li}</span>`)
+                                .replaceAll('{/li}', `<span class="list-span">{/li}</span>`);
+
+            // Custom Blocks & Break Lines
+            freshText = freshText.replaceAll('{note}', `<span class="note-span">{note}</span>`)
+                                .replaceAll('{/note}', `<span class="note-span">{/note}</span>`)
+                                .replaceAll('{funfact}', `<span class="funfact-span">{funfact}</span>`)
+                                .replaceAll('{/funfact}', `<span class="funfact-span">{/funfact}</span>`)
+                                .replaceAll('{warning}', `<span class="warning-span">{warning}</span>`)
+                                .replaceAll('{/warning}', `<span class="warning-span">{/warning}</span>`)
+                                .replaceAll('{line}', `<span class="line-span">{line}</span>`);
+
+            // Tables
+            freshText = freshText.replaceAll('{table}', `<span class="table-span">{table}</span>`)
+                                .replaceAll('{/table}', `<span class="table-span">{/table}</span>`)
+                                .replaceAll('{tr}', `<span class="table-span">{tr}</span>`)
+                                .replaceAll('{/tr}', `<span class="table-span">{/tr}</span>`)
+                                .replaceAll('{th}', `<span class="table-span">{th}</span>`)
+                                .replaceAll('{/th}', `<span class="table-span">{/th}</span>`)
+                                .replaceAll('{td}', `<span class="table-span">{td}</span>`)
+                                .replaceAll('{/td}', `<span class="table-span">{/td}</span>`)
+                                .replaceAll('{caption}', `<span class="table-span">{caption}</span>`)
+                                .replaceAll('{/caption}', `<span class="table-span">{/caption}</span>`)
+                                .replaceAll('{thead}', `<span class="table-span">{thead}</span>`)
+                                .replaceAll('{/thead}', `<span class="table-span">{/thead}</span>`)
+                                .replaceAll('{tbody}', `<span class="table-span">{tbody}</span>`)
+                                .replaceAll('{/tbody}', `<span class="table-span">{/tbody}</span>`)
+                                .replaceAll('{tfoot}', `<span class="table-span">{tfoot}</span>`)
+                                .replaceAll('{/tfoot}', `<span class="table-span">{/tfoot}</span>`);
+
+            // Parameter Tags (Global RegExp Replacements)
+            freshText = freshText.replace(colorRegex, '<span class="color-span">$&</span>')
+                                .replace(fontSizeReg, '<span class="size-span">$&</span>')
+                                .replace(highlightRegex, '<span class="highlight-span">$&</span>');
+
+            // ==========================================
+            // 3. THE UNMASK: Safe Entity Conversion
+            // ==========================================
+            freshText = freshText.replace(/&&aammpp;/g, "&amp;")
+                                .replace(/&&lltt;/g, "&lt;")
+                                .replace(/&&ggtt;/g, "&gt;");
+
+            // Inject safely back into the editor
+            textArea.innerHTML = freshText;
+            setCaretPosition(textArea, savedCaretOffset);
+        }
+
+
+        function htmlConvertor(rawMark) {
+            if (!rawMark) { 
+                preview.innerHTML = ""; 
+                return;
+            }
+            
+            // ==========================================
+            // 1. THE MASK: Secure the raw input
+            // ==========================================
+            let processed = rawMark.replace(/&/g, "&&aammpp;")
+                                .replace(/</g, "&&lltt;")
+                                .replace(/>/g, "&&ggtt;");
+
+            // ==========================================
+            // 1.5 ISOLATE CODE BLOCKS
+            // ==========================================
+                const codeBlocks = [];
+            processed = processed.replace(/{code}([\s\S]*?){\/code}/g, (match, content) => {
+                const id = `___CODE_BLOCK_${codeBlocks.length}___`;
+                
+                let safeContent = content
+                    .replace(/&&aammpp;/g, "&amp;")
+                    .replace(/&&lltt;/g, "&lt;")
+                    .replace(/&&ggtt;/g, "&gt;");
+                
+                codeBlocks.push(safeContent.trim());
+                return id;
+            });
+            // ==========================================
+            // 2. THE BUILD: Convert Tags to Real HTML
+            // ==========================================
+            // Static Tag Replacements
+            // ==========================================
+            // 2. THE BUILD: Convert Tags to Real HTML
+            // ==========================================
+            // Static Tag Replacements
+            processed = processed.replaceAll('{b}', "<b>").replaceAll('{/b}', "</b>")
+                                .replaceAll("{i}", "<i>").replaceAll("{/i}", "</i>")
+                                .replaceAll('{u}', "<u>").replaceAll('{/u}', '</u>')
+                                .replaceAll('{s}', "<s>").replaceAll('{/s}', '</s>')           // strikethrough
+                                .replaceAll('{strong}', "<strong>").replaceAll('{/strong}', "</strong>")
+                                .replaceAll('{em}', "<em>").replaceAll('{/em}', "</em>")
+                                .replaceAll('{mark}', "<mark>").replaceAll('{/mark}', "</mark>")
+                                .replaceAll('{del}', "<del>").replaceAll('{/del}', "</del>")
+                                .replaceAll('{ins}', "<ins>").replaceAll('{/ins}', "</ins>")
+                                .replaceAll('{sub}', "<sub>").replaceAll('{/sub}', "</sub>")
+                                .replaceAll('{sup}', "<sup>").replaceAll('{/sup}', "</sup>")
+                                .replaceAll('{small}', "<small>").replaceAll('{/small}', "</small>")
+                                .replaceAll('{kbd}', "<kbd>").replaceAll('{/kbd}', "</kbd>")
+                                .replaceAll('{code}', "<code>").replaceAll('{/code}', "</code>")   // inline code
+
+                                // Headings
+                                .replaceAll('{h1}', "<h1>").replaceAll('{/h1}', "</h1>")
+                                .replaceAll('{h2}', "<h2>").replaceAll('{/h2}', "</h2>")
+                                .replaceAll('{h3}', "<h3>").replaceAll('{/h3}', "</h3>")
+                                .replaceAll('{h4}', "<h4>").replaceAll('{/h4}', "</h4>")
+                                .replaceAll('{h5}', "<h5>").replaceAll('{/h5}', "</h5>")
+                                .replaceAll('{h6}', "<h6>").replaceAll('{/h6}', "</h6>")
+
+                                // Lists
+                                .replaceAll('{ol}', "<ol>").replaceAll('{/ol}', "</ol>")
+                                .replaceAll('{ul}', "<ul>").replaceAll('{/ul}', "</ul>")
+                                .replaceAll('{li}', "<li>").replaceAll('{/li}', "</li>")
+
+                                // Semantic & Structural
+                                .replaceAll('{p}', "<p>").replaceAll('{/p}', "</p>")
+                                .replaceAll('{blockquote}', "<blockquote>").replaceAll('{/blockquote}', "</blockquote>")
+                                .replaceAll('{pre}', "<pre>").replaceAll('{/pre}', "</pre>")
+                                .replaceAll('{hr}', "<hr>")
+                                .replaceAll('{line}', "<hr>")
+
+                                .replaceAll('{header}', "<header>").replaceAll('{/header}', "</header>")
+                                .replaceAll('{footer}', "<footer>").replaceAll('{/footer}', "</footer>")
+                                .replaceAll('{main}', "<main>").replaceAll('{/main}', "</main>")
+                                .replaceAll('{section}', "<section>").replaceAll('{/section}', "</section>")
+                                .replaceAll('{article}', "<article>").replaceAll('{/article}', "</article>")
+                                .replaceAll('{aside}', "<aside>").replaceAll('{/aside}', "</aside>")
+                                .replaceAll('{nav}', "<nav>").replaceAll('{/nav}', "</nav>")
+
+                                // Links & Media
+                                .replaceAll('{a}', "<a>").replaceAll('{/a}', "</a>")           // basic link (you can extend later)
+
+                                // Definition Lists
+                                .replaceAll('{dl}', "<dl>").replaceAll('{/dl}', "</dl>")
+                                .replaceAll('{dt}', "<dt>").replaceAll('{/dt}', "</dt>")
+                                .replaceAll('{dd}', "<dd>").replaceAll('{/dd}', "</dd>")
+
+                                // Details / Accordion
+                                .replaceAll('{details}', "<details>").replaceAll('{/details}', "</details>")
+                                .replaceAll('{summary}', "<summary>").replaceAll('{/summary}', "</summary>")
+
+                                // Custom Blocks
+                                .replaceAll('{note}', '<div class="note">').replaceAll('{/note}', "</div>")
+                                .replaceAll('{funfact}', '<div class="funfact">').replaceAll('{/funfact}', "</div>")
+                                .replaceAll('{warning}', '<div class="warning">').replaceAll('{/warning}', "</div>")
+
+                                // Tables
+                                .replaceAll('{table}', '<table>').replaceAll('{/table}', "</table>")
+                                .replaceAll('{thead}', "<thead>").replaceAll('{/thead}', "</thead>")
+                                .replaceAll('{tbody}', "<tbody>").replaceAll('{/tbody}', "</tbody>")
+                                .replaceAll('{tfoot}', "<tfoot>").replaceAll('{/tfoot}', "</tfoot>")
+                                .replaceAll('{tr}', "<tr>").replaceAll('{/tr}', "</tr>")
+                                .replaceAll('{th}', '<th>').replaceAll('{/th}', "</th>")
+                                .replaceAll('{td}', '<td>').replaceAll('{/td}', "</td>")
+                                .replaceAll("{left}", "<left>")
+                                .replaceAll("{/left}", "</left>").replaceAll("{right}", "<right>").replaceAll("{/right}", "</right>").replaceAll("{center}", "<center>").replaceAll("{/center}", "</center>")
+                                .replaceAll('{caption}', "<caption>").replaceAll('{/caption}', "</caption>")
+                                .replaceAll("{/highlight}", "</span>")
+                                .replaceAll("{/size}", "</span>")
+                                .replaceAll("{/color}", "</span>");
+
+            // ==========================================
+            // Parameter Tags (with values)
+            // ==========================================
+            processed = processed.replace(/{color\s+([^}]+)}/g, '<span style="color: $1;">')
+                                .replace(/{size\s+([0-9]+)}/g, '<span style="font-size: $1px;">')
+                                .replace(/{highlight\s+([^}]+)}/g, '<span style="background-color: $1; padding: 2px 6px; border-radius: 4px;">')
+                                
+                                // New Parameter Tags
+                                .replace(/{link\s+([^}]+)}/g, '<a href="$1" target="_blank" rel="noopener">')  // {link https://example.com}
+                                .replace(/{class\s+([^}]+)}/g, '<span class="$1">');                           // {class my-custom-class}
+            // ==========================================
+            // 3. THE UNMASK: Safely restore standard text
+            // ==========================================
+            processed = processed.replace(/&&aammpp;/g, "&amp;")
+                                .replace(/&&lltt;/g, "&lt;")
+                                .replace(/&&ggtt;/g, "&gt;");
+
+            // ==========================================
+            // 4. BLOCK FORMATTING (Paragraphs & Spacing)
+            // ==========================================
+            const blocks = processed.split(/\n\s*\n+/);
+            let htmlOutput = '';
+
+            for (let block of blocks) {
+                if (!block.trim()) continue;
+                block = block.trim();
+
+                // Restore Code Blocks
+                if (block.startsWith('___CODE_BLOCK_')) {
+                    const index = parseInt(block.match(/\d+/)[0]);
+                    htmlOutput += `<pre><code>${codeBlocks[index]}</code></pre>`;
+                }
+                
+                // Handle Structural Blocks (lists, tables, custom blocks, headings, etc.)
+                else if (/^<(h1|h2|h3|h4|h5|h6|ol|ul|table|div|hr|blockquote)/i.test(block) || 
+                        block.includes('<hr>') ||
+                        block.startsWith('<div class="note') ||
+                        block.startsWith('<div class="funfact') ||
+                        block.startsWith('<div class="warning')) {
+                    
+                    htmlOutput += block + '<br><br>';
+                } 
+                
+                // Regular text paragraphs
+                else {
+                    const withBreaks = block.replace(/\n/g, '<br>');
+                    htmlOutput += `<p>${withBreaks}</p>`;
+                }
+            }
+            // ==========================================
+            // 5. RENDER & HIGHLIGHT
+            // ==========================================
+            
+            // Note: To optimize further, consider moving this styleSheet to your <head> in the future.
+            const styleSheet = `
+            <style>
+                .preview {
+                    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                    line-height: 1.8;
+                    color: #1f2937;
+                    max-width: 960px;
+                    margin: 0 auto;
+                    padding: 50px 40px;
+                    background: #ffffff;
+                }
+
+                /* ==================== HEADINGS ==================== */
+                .preview h1 {
+                    font-size: 2.8rem;
+                    font-weight: 750;
+                    color: #0f172a;
+                    margin: 2.2em 0 0.8em 0;
+                    padding-bottom: 0.6rem;
+                    border-bottom: 4px solid #334155;
+                    letter-spacing: -0.04em;
+                    line-height: 1.1;
+                }
+
+                .preview h2 {
+                    font-size: 2.1rem;
+                    font-weight: 700;
+                    color: #1e2937;
+                    margin: 2em 0 0.7em 0;
+                    position: relative;
+                }
+
+                .preview h2::before {
+                    content: '';
+                    position: absolute;
+                    left: -24px;
+                    top: 0.4em;
+                    width: 8px;
+                    height: 8px;
+                    background: #64748b;
+                    border-radius: 50%;
+                }
+
+                .preview h3 {
+                    font-size: 1.75rem;
+                    font-weight: 680;
+                    color: #334155;
+                    margin: 1.8em 0 0.6em 0;
+                }
+
+                .preview h4 {
+                    font-size: 1.45rem;
+                    font-weight: 650;
+                    color: #475569;
+                    margin: 1.6em 0 0.5em 0;
+                }
+
+                .preview h5, .preview h6 {
+                    font-size: 1.25rem;
+                    font-weight: 600;
+                    color: #64748b;
+                    margin: 1.4em 0 0.5em 0;
+                }
+
+                /* ==================== TEXT & PARAGRAPHS ==================== */
+                .preview p {
+                    margin: 1.25em 0;
+                    font-size: 1.1rem;
+                    color: #334155;
+                }
+
+                .preview strong, .preview b {
+                    color: #1e2937;
+                    font-weight: 700;
+                }
+
+                .preview em, .preview i {
+                    color: #475569;
+                }
+
+                /* ==================== BLOCKS & QUOTES ==================== */
+                .preview blockquote {
+                    border-left: 5px solid #64748b;
+                    padding-left: 1.8rem;
+                    margin: 2.2em 0;
+                    color: #475569;
+                    font-style: italic;
+                    background: #f8fafc;
+                    padding: 1.4rem 2rem;
+                    border-radius: 8px;
+                }
+
+                /* ==================== CODE BLOCKS (Enhanced) ==================== */
+                .preview pre {
+                    background: #0f172a;
+                    color: #e2e8f0;
+                    padding: 1.8rem 2rem;
+                    border-radius: 14px;
+                    overflow-x: auto;
+                    margin: 2.4em 0;
+                    box-shadow: 0 10px 20px -5px rgb(15 23 42 / 0.3);
+                    border: 1px solid #1e2937;
+                    font-size: 0.97rem;
+                    line-height: 1.7;
+                }
+
+                .preview code {
+                    font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+                    font-size: 0.95rem;
+                    line-height: 1.65;
+                }
+
+                .preview .code-keyword { color: #c084fc; font-weight: 600; }
+                .preview .code-function { color: #60a5fa; }
+                .preview .code-variable { color: #f472b6; }
+                .preview .code-string { color: #4ade80; }
+                .preview .code-operator { color: #67e8f9; }
+
+                /* ==================== CUSTOM BLOCKS ==================== */
+                .preview .note, 
+                .preview .funfact, 
+                .preview .warning {
+                    padding: 1.8rem 2rem;
+                    margin: 2.4em 0;
+                    border-radius: 14px;
+                    border-left: 7px solid;
+                    box-shadow: 0 8px 15px -3px rgb(0 0 0 / 0.1);
+                }
+
+                .preview .note {
+                    background: #fffbeb;
+                    border-color: #f59e0b;
+                    color: #78350f;
+                }
+
+                .preview .funfact {
+                    background: #ecfdf5;
+                    border-color: #10b981;
+                    color: #064e3b;
+                }
+
+                .preview .warning {
+                    background: #fef2f2;
+                    border-color: #ef4444;
+                    color: #7f1d1d;
+                }
+
+                /* ==================== TABLES ==================== */
+                .preview table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 2.8em 0;
+                    background: white;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+                }
+
+                .preview th {
+                    background: #1e2937;
+                    color: white;
+                    padding: 18px 22px;
+                    text-align: left;
+                    font-weight: 600;
+                    font-size: 1.02rem;
+                }
+
+                .preview td {
+                    padding: 18px 22px;
+                    border-bottom: 1px solid #e2e8f0;
+                }
+
+                .preview tr:last-child td {
+                    border-bottom: none;
+                }
+
+                .preview tr:nth-child(even) {
+                    background: #f8fafc;
+                }
+
+                /* ==================== LISTS ==================== */
+                .preview ul, 
+                .preview ol {
+                    margin: 1.4em 0 1.4em 0;
+                    padding-left: 2rem;
+                }
+
+                .preview li {
+                    margin: 0.35em 0;           /* Reduced from previous large gap */
+                    font-size: 1.08rem;
+                    line-height: 1.75;
+                    padding-left: 0.3rem;
+                }
+
+                .preview ul { 
+                    list-style-type: disc; 
+                }
+
+                .preview ol { 
+                    list-style-type: decimal; 
+                }
+
+                /* Tighter spacing when lists are inside paragraphs or blocks */
+                .preview ul li, 
+                .preview ol li {
+                    margin-bottom: 0.4em;
+                }
+
+                .preview ul li:last-child, 
+                .preview ol li:last-child {
+                    margin-bottom: 0;
+                }
+                /* ==================== MISC ==================== */
+                .preview hr {
+                    border: none;
+                    height: 3px;
+                    background: linear-gradient(to right, #e2e8f0, #94a3b8, #e2e8f0);
+                    margin: 3.5em 0;
+                    border-radius: 9999px;
+                }
+
+                .preview span[style*="background-color"] {
+                    padding: 2px 7px;
+                    border-radius: 5px;
+                }
+
+                /* Small responsiveness */
+                @media (max-width: 768px) {
+                    .preview {
+                        padding: 30px 20px;
+                    }
+                    .preview h1 { font-size: 2.4rem; }
+                }
+            </style>`;
+
+            preview.innerHTML = styleSheet + htmlOutput;
+
+            // Apply Highlighting to the isolated blocks
+            const allCode = preview.querySelectorAll('pre code');
+            allCode.forEach(codeBlock => {
+                if (typeof codeHighlighter === 'function') {
+                    codeBlock.innerHTML = codeHighlighter(codeBlock);
+                }
+            });
+        }
+        </script>
+    </body>
+</html>

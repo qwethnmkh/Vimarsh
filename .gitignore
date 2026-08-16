@@ -1,0 +1,45 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+debug.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+*.swp
+
+# MongoDB database files (WiredTiger, journal, diagnostic data, etc.)
+Database/
+*.wt
+*.lock
+*.turtle
+*.bson
+*.log
+mongod.lock
+storage.bson
+diagnostic.data/
+journal/
+
+# Build / dist outputs
+dist/
+build/
+
+
+lance_db/
+local_models/
+*.onnx
+*.db
+
+local_models/

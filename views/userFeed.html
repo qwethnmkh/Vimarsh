@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Vimarsh</title>
+    </head>
+        <!-- Local Prism.js -->
+    <link href="/css/prism.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/feedStyle.css">
+    <script src="/js/prism.js"></script>
+    <style>
+        .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Sleek Ghost/Minimal Controls Buttons Styling */
+.controls button {
+    padding: 0.75rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.03em;
+    outline: none;
+    background-color: gold;
+    color: white;
+}
+    </style>
+    <body>
+        <div class="top-bar">
+            <div class="logo-area">
+                <!--A logo will be added here as image or other form.-->
+                <img src="/logo.jpg" alt="Vimarsh">
+            </div>
+            <div class="showParentName"></div>
+            <div class="searchbar-area">
+                <input type="text" id="search" placeholder="Your Intuition Matters..">
+                <!--With a search logo 🔍 beside the input box. Look like the part of the input box.-->
+            </div>
+        </div> 
+        <div class="feed-area">
+            <div class="first-feed">
+                <!--This is the feed area where the available fields are listed by searching the database. Like coding & programming field and the maths field-->
+            </div>
+    
+            <div class="second-feed hidden">
+                <!--This is the second field layer where the domains of selected field are shown. If user choosed the coding, programming field, the data will be fetched under that topic Such as js, html, css, c++, python, c#, java, php, rust, etc...-->
+            </div>
+
+            <div class="third-feed hidden">
+                <!--This is the final layer of the field where the frameworks and the topics under the selected topic are shown. Such as node js, express, handlebars, mongoose and the other frameworks like the ejs and jsx if the user is choosed the javascript domain.-->
+                <div class="tab" id="topic-tab">Topic</div>
+                <div class="tab" id="frameworks-tab">Libraries and Frameworks</div>
+                <div class="contentArea"></div>
+            </div>
+
+            <div class="fourth-feed hidden">
+                <div class="documentsUnderTopic"></div>
+            </div>
+
+            <div class="read-area hidden">
+                <div class="tabs"><!--Thel available tabs for the current document. Especially the sub topics--></div>
+                <div class="documentView preview"><!--This is where the actual documents are shown.--></div>
+                <div class="controls">
+                    <button id="exit">Exit</button>
+                    <button id="back">Back</button>
+                    <p id="topicName"></p>
+                    <button id="next">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="/js/corefeed.js"></script>
+    </body>
+</html>

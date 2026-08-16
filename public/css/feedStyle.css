@@ -1,0 +1,492 @@
+/* ==========================================================================
+   PREMIUM ALABASTER & GOLD THEME - ARCHITECTURE & DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --bg-main: #fcfbfc;             /* Crisp modern gallery white */
+    --bg-card: #ffffff;             /* Pure brilliant white */
+    --gold-primary: #c5a059;        /* Sophisticated brushed satin gold */
+    --gold-light: #f4edd9;          /* Delicate champagne tint */
+    --gold-dark: #a3803b;           /* Deep bronze-gold for high readability */
+    --text-main: #1e293b;           /* Deep slate luxury charcoal */
+    --text-muted: #64748b;          /* Soft cool gray for descriptions */
+    --border-elegant: rgba(197, 160, 89, 0.25); /* Subtle hairline gold border */
+    --shadow-premium: 0 10px 30px -10px rgb(30 41 59 / 0.04), 
+                      0 1px 3px rgb(197 160 89 / 0.05); /* Invisible but deep elevation */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Resets & Global Layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Core Utility Layouts */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   1. TOP BAR & NAVIGATION AREA
+   ========================================================================== */
+.top-bar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-elegant);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.02);
+}
+
+.logo-area img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(10%) contrast(105%);
+}
+
+/* Integrated Premium Search Unit */
+.searchbar-area {
+    position: relative;
+    width: 380px;
+}
+
+.searchbar-area::after {
+    content: "🔍";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.searchbar-area:focus-within::after {
+    opacity: 0.9;
+    color: var(--gold-primary);
+}
+
+#search {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50px;
+    background-color: #f8fafc;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.02em;
+}
+
+#search:focus {
+    background-color: var(--bg-card);
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.12);
+}
+
+/* ==========================================================================
+   2. FEED PANELS SYSTEM (Layers 1, 2, and 3)
+   ========================================================================== */
+.feed-area {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+/* Unified Card List Presentation (Fields, Tech, Docs) */
+.first-feed, .second-feed, .contentArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Interactive Luxury Items */
+.field, .technology, .document, .framework, .topic {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 14px;
+    padding: 2rem 1.75rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Elegant Hover Accents */
+.field::before, .technology::before, .document::before, .framework::before, .topic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold-primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition-smooth);
+}
+
+.field:hover, .technology:hover, .document:hover, .framework:hover, .topic:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-elegant);
+    box-shadow: 0 20px 40px -15px rgb(197 160 89 / 0.12);
+}
+
+.field:hover::before, .technology:hover::before, .document:hover::before, .framework:hover::before, .topic:hover::before {
+    transform: scaleX(1);
+}
+
+/* Inner Text Elements Formatting */
+.field {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+}
+
+.technology p:first-child, .document p:first-child, .framework p:first-child, .topic p:first-child {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.technology p:last-child, .document p:nth-child(2), .framework p:nth-child(2), .topic p:nth-child(2) {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Specialized Tags inside Dynamic elements */
+.document p:last-child, .framework p:last-child {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-transform: capitalize;
+}
+
+/* ==========================================================================
+   3. THIRD FEED TAB MODULES (INVERTED CELESTIAL HIERARCHY)
+   ========================================================================== */
+.third-feed {
+    background: var(--panel-cosmic, #fffef9);
+    border: none;
+    border-radius: 26px;
+    padding: 2.5rem;
+    box-shadow: 0 35px 90px rgba(217, 119, 6, 0.15); /* Soft Cosmic Glow Shadow */
+}
+
+/* High-end Tab Switch Bar styled as interactive Solar Nodes */
+.third-feed .tab {
+    display: inline-flex;
+    flex-direction: column; /* Stacks text vertically for beautiful editorial control */
+    align-items: flex-start;
+    margin-right: 2rem;
+    padding: 0.5rem 1rem 0.85rem 1rem;
+    cursor: pointer;
+    position: relative;
+    border-radius: 12px;
+    /* Smooth radial transition that fades out to the perimeter */
+    background: radial-gradient(circle at center, rgba(255,255,255,0.9) 0%, rgba(254,240,138,0.1) 70%, rgba(255,255,255,0) 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 2.5rem;
+}
+
+/* Interactive Star Burst hover state without sharp borders */
+.third-feed .tab:hover {
+    background: radial-gradient(circle at center, #ffffff 0%, rgba(254,240,138,0.4) 60%, rgba(255,255,255,0) 100%);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   INVERTED TYPOGRAPHY SCHEMA (Sub-Topic Hero / Main Name Diminished)
+   ========================================================================== */
+
+/* 1. THE MAIN NAME (Now Smaller, Subtle, acting as an Eyebrow/Kicker line) */
+.third-feed .tab .main-topic-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted, #7c621d);
+    margin-bottom: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+/* 2. COMMON SPECIES NAME / SUB TOPIC (Now Larger, Bold, and Prominent) */
+.third-feed .tab .species-sub-name {
+    font-size: 1.35rem; /* Large elegant focal point */
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-main, #3a2e0b);
+    transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   ACTIVE SOLAR STATES
+   ========================================================================== */
+.third-feed .tab[style*="color: rgb"], 
+.third-feed .tab:active,
+.third-feed .tab.active-tab-look { 
+    background: radial-gradient(circle at center, #fde047 0%, rgba(254,240,138,0.5) 60%, rgba(255,255,255,0) 100%) !important;
+}
+
+.third-feed .tab.active-tab-look .species-sub-name {
+    color: #000000; /* Max contrast for the active hero species text */
+}
+
+/* Seamless Soft Sunburst Underline Accent */
+.third-feed .tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--orange-flare, #ff7300), transparent);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transition: all 0.3s ease;
+}
+
+.third-feed .tab:hover::after,
+.third-feed .tab.active-tab-look::after {
+    transform: scaleX(1);
+}
+
+/* ==========================================================================
+   4. FOURTH FEED LAYER - THE TRUE FLUID CELESTIAL DECK
+   ========================================================================== */
+.fourth-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Tighter gap for beautiful editorial cohesion */
+    padding: 2rem;
+    background: transparent;
+}
+
+/* Elegant empty state notice */
+.fourth-feed h4 {
+    color: var(--text-support, #6b6353);
+    font-size: 1rem;
+    font-weight: 500;
+    font-style: italic;
+    text-align: center;
+    padding: 40px;
+    margin: 0;
+}
+
+/* The Document Component: Completely borderless and clear to destroy the "square box" feel */
+.fourth-feed .document {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 24px;
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    
+    /* Intentionally blank base state so there is zero square footprint */
+    background: radial-gradient(circle at center, rgba(230, 215, 180, 0) 0%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: none;
+    
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fluid Radial Aura Hover: Melts entirely away into transparent space before hitting the edges */
+.fourth-feed .document:hover {
+    background: radial-gradient(circle at center, rgba(230, 215, 180, 0.35) 0%, rgba(254, 248, 232, 0.15) 50%, rgba(255, 255, 255, 0) 85%);
+    transform: translateY(-1px);
+}
+
+/* Reset baseline paragraph properties injected by your JS script */
+.fourth-feed .document p {
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   CORRECTED HIERARCHY SCHEMA (First Child = Actual Big Title Hero)
+   ========================================================================== */
+
+/* 1. THE ACTUAL NAME (p_ele: First child element, now the prominent hero focus) */
+.fourth-feed .document p:first-child {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-hero, #1c180e);
+    margin-bottom: 4px;
+}
+
+/* 2. THE SECONDARY/COMMON NAME (p_ele_2: Second child, tiny and tracked out) */
+.fourth-feed .document p:nth-child(2) {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-support, #6b6353);
+}
+
+/* Elegant Hover Interactive Polish */
+.fourth-feed .document:hover p:first-child {
+    color: #000000; /* Deep crisp focus contrast */
+}
+
+.fourth-feed .document:hover p:nth-child(2) {
+    color: var(--luxury-gold-line, #d4af37); /* Transitions smoothly into champagne metallic gold */
+}
+
+/* Ethereal Minimalist Celestial Guide Dot instead of a rigid solid border line */
+.fourth-feed .document::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 4px;
+    height: 4px;
+    background: var(--luxury-gold-line, #d4af37);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fourth-feed .document:hover::after {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+}
+/* ==========================================================================
+   4. LUXURY DOCUMENT INTERFACE (Read-Area)
+   ========================================================================== */
+.read-area {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-elegant);
+    border-radius: 24px;
+    padding: 3.5rem;
+    box-shadow: var(--shadow-premium);
+    animation: slideUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Document Sub-Topic Header Layer */
+.read-area .tabs {
+    display: flex;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+}
+
+.tabSwitch {
+    padding: 0.6rem 1.25rem;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.tabSwitch:hover {
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+    border-color: transparent;
+}
+
+#back, #next {
+    background-color: transparent;
+    border: 1px solid var(--border-elegant);
+    color: var(--gold-dark);
+}
+
+#back:hover, #next:hover {
+    background-color: var(--gold-light);
+    transform: translateY(-1px);
+}
+
+#exit {
+    background-color: #f1f5f9;
+    border: 1px solid transparent;
+    color: #475569;
+}
+
+#exit:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+#topicName {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold-primary);
+}
+
+/* Empty State Handling Styling */
+.first-feed:empty, .second-feed:empty, .contentArea:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 / -1;
+    padding: 4rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. DECORATIVE ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth responsiveness styling */
+@media (max-width: 768px) {
+    .top-bar { padding: 1.25rem 1.5rem; flex-direction: column; gap: 1.25rem; }
+    .searchbar-area { width: 100%; }
+    .read-area { padding: 1.75rem; }
+    .controls { flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    #topicName { order: -1; width: 100%; text-align: center; margin-bottom: 0.5rem; }
+}
+.hidden {
+    display: none;
+}
+

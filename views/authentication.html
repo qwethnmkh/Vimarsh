@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Vimarsh</title>
+    </head>
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+    <body>
+        <h1>Vimarsh</h1>
+        <h2>Experts' social media</h2>
+
+        <div id="auth-container">
+            <div id="login-container hidden">
+                <h4>Welcome again!</h4>
+                <input id="loginEmail" type="text" placeholder="Enter your email">
+                <p id="showEmailError" style="color: red"></p>
+                <input id="loginPassword" type="text" placeholder="Enter password">
+                <p id="showPasswordError" style="color: red"></p>
+                <button id="loginBtn">Login</button>
+                <p id="showServerError" style="color: red"></p>
+                <p>(OR)</p>
+                <button id="switchToSignup">Are you new here?</button>
+            </div>
+            <div id="signup-container hidden">
+                <h4>Welcome from Vimarsh!</h4>
+                <input id="signupName" type="text" placeholder="Please provide your full name">
+                <p id="nameError" style="color: red"></p>
+
+                <input id="signupEmail" type="text" placeholder="Please provide your email (or) gmail">
+                <p id="emailError" style="color: red"></p>
+
+                <input id="signupPassword" type="text" placeholder="Please set a secure password">
+                <p id="passwordError" style="color: red"></p>
+
+                <input id="signupConfirmPassword" type="text" placeholder="Re-enter the password to confirm">
+                <p id="confirmPasswordError" style="color: red"></p>
+
+                <button id="signupBtn">Sign-Up</button>
+                <p id="serverError" style="color: red"></p>
+
+                <p>(OR)</p>
+                <button id="switchToLogin">Already registered?</button>
+            </div>
+            <div class="welcomeGreet hidden">
+
+            </div>
+        </div>
+        <script>
+            const loginContainer = document.getElementById('login-container');
+            const signupContainer = document.getElementById('signup-container');
+            
+
+            //login form
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginBtn = document.getElementById('loginBtn');
+            const switchToSignup = document.getElementById("switchToSignup");
+            const showEmailError = document.getElementById('showEmailError');
+            const showPasswordError = document.getElementById('showPasswordError');
+            const showServerError = document.getElementById('showServerError');
+
+
+            //Signup form
+            const signupName = document.getElementById('signupName');
+            const signupEmail = document.getElementById('signupEmail');
+            const signupPassword = document.getElementById('signupPassword');
+            const signupConfirmPassword = document.getElementById('signupConfirmPassword');
+            const signupBtn = document.getElementById('signupBtn');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const confirmPasswordError= document.getElementById('confirmPasswordError');
+            const serverError = document.getElementById('serverError');
+
+
+            //Login Logic
+            loginBtn.addEventListener('click', async () => {
+                showEmailError.textContent = '';
+                showPasswordError.textContent = '';
+                showServerError.textContent = '';
+
+                if (loginEmail.value.trim() === '') {
+                    showEmailError.textContent = 'Please add Email here';
+                    showServerError.textContent = `Can't login due to lack of email`;
+                    loginEmail.focus();
+                    return;
+                }
+
+                if (loginPassword.value.trim() === "") {
+                    showPasswordError.textContent = `Password is missing!`;
+                    showServerError.textContent = `Can't login due to lack of password`;
+                    loginPassword.focus();
+                    return;
+                }
+
+                const loginRequest = await fetch('/login', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email: loginEmail.value,
+                        password: loginPassword.value,
+                    })
+                })
+
+                const statusMessage = await loginRequest.json();
+
+                if (statusMessage.emailStatus === false) {
+                    showEmailError.textContent = statusMessage.emailMsg;
+                    loginEmail.focus();
+                    return;
+                }
+
+                if (statusMessage.passwordStatus === false) {
+                    showPasswordError.textContent = statusMessage.passwordMsg;
+                    loginPassword.focus();
+                    return;
+                }
+
+                showServerError.textContent = statusMessage.message;
+
+                if (statusMessage.emailStatus && statusMessage.passwordStatus) {
+                    windows.location.href = '/';
+                } else {
+                    showServerError.textContent = "Failed process, try again.";
+                }
+            })
+
+
+            //Register(sign up) logic
+            signupBtn.addEventListener('click', async () => {
+                nameError.textContent = '';
+                emailError.textContent = '';
+                passwordError.textContent = '';
+                confirmPasswordError.textContent = '';
+                serverError.textContent = '';
+
+                if (signupName.value.trim() === '') {
+                    nameError.textContent = 'Pro, what is your name?';
+                    serverError.textContent = `Can't move forward without a name!`;
+                    signupName.focus();
+                    return;
+                }
+
+                if (signupEmail.value.trim() === '') {
+                    emailError.textContent = 'Adding an mailing address is necessary';
+                    serverError.textContent = `No idea what to do without a mailing address!`;
+                    signupEmail.focus();
+                    return;
+                }
+
+                if (signupPassword.value.trim() === '') {
+                    passwordError.textContent = 'It seems you are forgetting to lock your assets!';
+                    serverError.textContent = `You shound have a password key!`;
+                    signupPassword.focus();
+                    return;
+                }
+
+                if (signupConfirmPassword.value.trim() === '') {
+                    confirmPasswordError.textContent = `Please confirm password here!`;
+                    serverError.textContent = `Don't hurry, and please confirm the password first!`;
+                    signupConfirmPassword.focus();
+                    return;
+                }
+
+                if (signupPassword.value !== signupConfirmPassword.value) {
+                    confirmPasswordError.textContent = `Passwords don't match, you shound re-check them`;
+                    serverError.textContent = `May be you accidently typed your original password wrong if confirming password is correct.`;
+                    return;
+                }
+
+                const registerRequest = await fetch('/sign-up', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        name: signupName.value,
+                        email: signupEmail.value,
+                        password: signupPassword.value,
+                    })
+                })
+
+                const userReport = await registerRequest.json();
+
+                if (userReport.nameStatus === false) {
+                    nameError.textContent = userReport.nameMsg;
+                    signupName.focus();
+                    return;
+                }
+
+                if (userReport.emailStatus === false) {
+                    emailError.textContent = userReport.emailMsg;
+                    signupEmail.focus();
+                    return;
+                }
+
+                if (userReport.passwordStatus === false) {
+                    passwordError.textContent = userReport.passwordMsg;
+                    signupPassword.focus();
+                    return;
+                }
+
+                if (userReport.emailStatus === true && userReport.passwordStatus === true && userReport.nameStatus === true) {
+                    window.location.href = '/';
+                } else {
+                    serverError.textContent = "Process failed, try again or reload the page!";
+                }
+
+            })
+
+        </script>
+    </body>
+</html>

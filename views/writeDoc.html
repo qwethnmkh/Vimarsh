@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Documentation Made Easy - Cosmic Radial Sun Edition</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/docEditor.css">
+<body>
+
+    <div class="maincontainer">
+        <div class="second">
+            <h1 class="title">Documentation Made Easy</h1>
+            <h1 class="title" id="show-current-technology"></h1>
+            
+            <div class="tools">
+                <div class="toolGroup">
+                    <button class="tool" id="bold">B</button>
+                    <button class="tool" id="italic">I</button>
+                    <button class="tool" id="underline">U</button>
+                    <button class="tool" id="codeblock">&lt;{}&gt;</button>
+                </div>
+
+                <div class="toolGroup" id="colordiv">
+                    <input type="text" id="colorname" placeholder="Color/#000" style="width: 90px;">
+                    <button class="tool" id="color">Colorize</button>
+                </div>
+                
+                <div class="toolGroup" id="fontsizediv">
+                    <input type="text" id="fontsize" placeholder="Size (e.g. 20)" style="width: 90px;">
+                    <button class="tool" id="setfont">Set Font</button>
+                </div>
+                
+                <div class="toolGroup" id="highlightdiv">
+                    <input type="text" id="highlightColor" placeholder="Highlight color" style="width: 100px;">
+                    <button class="tool" id="highlight">Highlight</button>
+                </div>
+
+                <div class="toolGroup">
+                    <button class="tool" id="h1">h1</button>
+                    <button class="tool" id="ol">Num</button>
+                    <button class="tool" id="ul">Dot</button>
+                    <button class="tool" id="line">Line</button>
+                </div>
+
+                <div class="toolGroup">
+                    <button class="tool" id="note">Note</button>
+                    <button class="tool" id="funfact">Fact</button>
+                    <button class="tool" id="warning">Warn</button>
+                </div>
+
+                <div class="toolGroup">
+                    <div class="table">
+                        <input type="number" id="table-rows" min="1" value="2" style="width:35px;">
+                        <input type="number" id="table-cols" min="1" value="2" style="width:35px;">
+                        <button class="tool" id="createtable">Table</button>
+                    </div>
+                </div>
+
+                <div class="toolGroup" id="replaceDiv">
+                    <input type="text" id="replaceThis" placeholder="Find" style="width: 70px;">
+                    <input type="text" id="replaceWith" placeholder="With" style="width: 70px;">
+                    <button class="tool" id="replaceAll">All</button>
+                </div>
+            </div>
+            
+            <div class="tabsContainer">
+                <div class="lowerRow">
+                    <div class="tabActions">
+                        <button id="addNewTabBtn">+</button>
+                        <button id="printOnPaper">Print On Paper</button>
+                    </div>
+                    <div class="stateActions">
+                        <button id="showPreview" aria-label="Show Preview" title="Show Preview">
+                            <span class="playIcon" aria-hidden="true"></span>
+                        </button>
+                        <button id="showTextArea" class="hidden" aria-label="Doc Editor" title="Doc Editor">
+                            <span class="docEditIcon" aria-hidden="true"></span>
+                        </button>
+                        <button id="stylesheet" aria-label="Style Sheet" title="Style Sheet">
+                            <span class="sheetIcon" aria-hidden="true"></span>
+                            <span>Style</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="tabs"></div>
+            </div>
+            
+            <div class="emptyEditorNotice">Create or select a tab to start writing</div>
+            <div class="textArea hidden" contenteditable="plaintext-only"></div>
+            <div class="cssTabs hidden">
+                <div class="row">
+                    <div id="customCssTab">Custom Style</div>
+                    <div id="preCssTab">Pre-Styles</div>
+                </div>
+                <div class="cssArea" contenteditable="plaintext-only"></div>
+                <div class="primaryCss hidden" contenteditable="plaintext-only"></div>
+            </div>
+            <div class="preview hidden"></div>
+        </div>
+    </div>
+</body>
+    <script type="module" src="/js/vdmlHandler.js"></script>
+
+    <script type="module">
+        //===============================
+        // First container part
+        //===============================
+        const firstContainer = document.querySelector('.first');
+        const secondContainer = document.querySelector('.second');
+        const technologies = document.getElementById('technologies');
+        
+        //===============================================
+        // Second container part (Editor variables)
+        //================================================
+        const bold = document.getElementById('bold');
+        const italic = document.getElementById('italic');
+        const underline = document.getElementById('underline');
+        const colorname = document.getElementById('colorname');
+        const colourBtn = document.getElementById('color');
+        const fontSize = document.getElementById('fontsize');
+        const setfont = document.getElementById('setfont');
+        const codeblock = document.getElementById('codeblock');
+        const textArea = document.querySelector('.textArea');
+        const preview = document.querySelector('.preview');
+        const h1Btn = document.getElementById('h1');
+        const olBtn = document.getElementById('ol');
+        const ulBtn = document.getElementById('ul');
+        const highlightColor = document.getElementById('highlightColor');
+        const highlightBtn = document.getElementById('highlight');
+        const noteBtn = document.getElementById('note');
+        const funfactBtn = document.getElementById('funfact');
+        const warningBtn = document.getElementById('warning');
+        const lineBtn = document.getElementById('line');
+        const tableRows = document.getElementById('table-rows');
+        const tableCols = document.getElementById('table-cols');
+        const createTableBtn = document.getElementById('createtable');
+        const showPreview = document.getElementById('showPreview');
+        const printOnPaper = document.getElementById('printOnPaper');
+        const stylesheetBtn = document.getElementById('stylesheet');
+        const showTextAreaBtn = document.getElementById('showTextArea');
+        const cssTabs = document.querySelector(".cssTabs");
+        const cssArea = document.querySelector('.cssArea');
+        const customCssTab = document.getElementById('customCssTab');
+        const preCssTab = document.getElementById('preCssTab');
+        const primaryCss = document.querySelector('.primaryCss');
+        const emptyEditorNotice = document.querySelector('.emptyEditorNotice');
+        const replaceThis = document.getElementById('replaceThis');
+        const replaceWith = document.getElementById('replaceWith');
+        const replaceAll = document.getElementById('replaceAll');
+
+
+        
+        //The foreign elements
+        import { vdmlToObjectConverter } from '/js/vdmlHandler.js';
+        import { fillCommonElements } from '/js/vdmlHandler.js';
+        import { ASTtree } from '/js/vdmlHandler.js';
+        import { agressiveDeepDiver } from '/js/vdmlHandler.js'; 
+        import { objectToVDMLConverter } from '/js/vdmlHandler.js';
+        import { initTextAreaEditor } from '/js/textArea.js';
+        
+        // The text editor behavior is initialized from the shared textarea module.
+        //The document's essential informations
+        let parentIdentity = null;
+        let layer = null;
+        let type = null;
+        let tabsArray = [];
+        
+        const tabs = document.querySelector('.tabs');
+        const addNewTabBtn = document.querySelector('#addNewTabBtn');
+        let currentActiveTabId = null;
+        let currentEditorState = 'document';
+        
+        async function getPrimaryCss() {
+            const cssReq = await fetch("/get-primary-css");
+            let pre_css = await cssReq.json();
+            pre_css = pre_css.styleSheet;
+            primaryCss.textContent = pre_css;
+            return pre_css
+        }
+        getPrimaryCss();
+
+        function setEditorState(nextState) {
+            currentEditorState = nextState;
+            const shouldShowEditor = tabsArray.length > 0;
+
+            emptyEditorNotice.classList.toggle('hidden', shouldShowEditor);
+            textArea.classList.toggle('hidden', !shouldShowEditor || nextState !== 'document');
+            cssTabs.classList.toggle('hidden', !shouldShowEditor || nextState !== 'css');
+            preview.classList.toggle('hidden', !shouldShowEditor || nextState !== 'preview');
+
+            showTextAreaBtn.classList.toggle('hidden', !shouldShowEditor || nextState === 'document');
+            stylesheetBtn.classList.toggle('hidden', !shouldShowEditor || nextState === 'css');
+            showPreview.classList.toggle('hidden', !shouldShowEditor || nextState === 'preview');
+            printOnPaper.classList.toggle('hidden', !shouldShowEditor || nextState !== 'document');
+
+            if (shouldShowEditor) {
+                if (nextState === 'document') {
+                    textArea.focus();
+                } else if (nextState === 'css') {
+                    cssArea.focus();
+                }
+            }
+        }
+
+        customCssTab.addEventListener('click', () => {
+            cssArea.classList.remove('hidden');
+            primaryCss.classList.add('hidden');
+            
+            // Force focus and move cursor to the end safely
+            cssArea.focus();
+            if (typeof window.getSelection !== "undefined" && typeof document.createRange !== "undefined") {
+                const range = document.createRange();
+                range.selectNodeContents(cssArea);
+                range.collapse(false); // false means collapse to end
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        });
+
+        preCssTab.addEventListener('click', () => {
+            primaryCss.classList.remove('hidden');
+            cssArea.classList.add('hidden');
+            
+            // Force focus and move cursor to the end safely
+            primaryCss.focus();
+            if (typeof window.getSelection !== "undefined" && typeof document.createRange !== "undefined") {
+                const range = document.createRange();
+                range.selectNodeContents(primaryCss);
+                range.collapse(false);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        });
+
+        function renderPreview() {
+            const rawText = textArea.textContent;
+
+            // 1. Create or reference the shadow root boundary on your existing div
+            let shadow = preview.shadowRoot;
+            if (!shadow) {
+                shadow = preview.attachShadow({ mode: 'open' });
+            }
+
+            // 2. Clear previous render from inside the shadow boundary
+            shadow.innerHTML = ''; 
+
+            const polishedText = fillCommonElements(rawText);
+            console.log(polishedText);
+            textArea.textContent = polishedText;
+            vdmlToObjectConverter(0, textArea.textContent, null, true);
+            
+            // 3. Direct the engine to append elements safely behind the shadow wall
+            shadow.innerHTML += `<style> ${primaryCss.textContent} ${cssArea.textContent}</style>`;
+            agressiveDeepDiver(ASTtree, shadow);
+
+            console.log(JSON.stringify(ASTtree, null, 2));
+        }
+
+        showPreview.addEventListener('click', () => {
+            renderPreview();
+            setEditorState('preview');
+        });
+
+        printOnPaper.addEventListener('click', () => {
+            console.log('Printing back to editor canvas....');
+
+            // 1. Verify if the AST tree actually contains data before trying to print
+            if (!ASTtree || ASTtree.length === 0) {
+                console.warn("The AST tree is currently empty! Convert text to object first.");
+                return;
+            }
+
+            // 2. Run the converter using only ONE parameter, and catch the returned string
+            const freshRawVdml = objectToVDMLConverter(ASTtree);
+
+            // 3. Inject that generated string straight back into your contenteditable canvas
+            textArea.textContent = freshRawVdml;
+            renderLiveSpan();
+            setEditorState('document');
+
+            console.log('Successfully printed onto paper!');
+        });
+
+        stylesheetBtn.addEventListener('click', () => {
+            setEditorState('css');
+        })
+
+        showTextAreaBtn.addEventListener('click', () => {
+            setEditorState('document');
+        })
+
+        setEditorState(currentEditorState);
+        
+        function uniqueIdGenerator() {
+            let randomId1 = Math.floor(Math.random() * 100);
+            let randomId2 = Math.floor(Math.random() * 1000);
+            let randomId = randomId1 + randomId2;
+
+            let match = false;
+
+            for (let i = 0; i < tabsArray.length; i++) {
+               if (tabsArray[i].id === randomId) {
+                match = true;
+                break;
+               }
+            }
+
+            if (match) {
+                return uniqueIdGenerator();
+            }
+
+            return String(randomId);
+        }
+
+        addNewTabBtn.addEventListener('click', () => {
+            let div = document.createElement('div');
+            div.innerHTML = `<input type='text' id='tabName' placeHolder="Tab name"><button id='applyTabName'>Apply</button><button id='cancel'>Cancel</button>`
+            tabs.appendChild(div);
+            
+            const tabName = document.getElementById('tabName');
+            const applyTabName = document.getElementById('applyTabName');
+            const cancel = document.getElementById('cancel');
+            
+            tabName.focus();
+            applyTabName.addEventListener('click', () => {
+                if (tabName.value.trim() === '') {
+                    tabName.value = "Untitled";
+                }
+                
+                let name = tabName.value;
+                let id = uniqueIdGenerator();
+                
+                tabsArray.push({
+                    name: name,
+                    content: '',
+                    id: id
+                });
+
+                // FIX: Set the correct global variable tracking before rendering
+                currentActiveTabId = id;
+
+                // This will now successfully find the id and trigger the click visuals
+                renderTabs(tabsArray);
+                setEditorState(currentEditorState);
+
+                console.log(tabsArray);
+            });
+
+            cancel.addEventListener('click', () => {
+                renderTabs(tabsArray);
+            })
+            return;
+        })
+
+
+        tabs.addEventListener('click', (event) => {
+            const correctClick = event.target.closest('.tab');
+
+            if (!correctClick) {
+                return;
+            }
+
+            console.log('Clicked the tab ' + correctClick.textContent);
+
+            const clickedId = correctClick.id;
+            currentActiveTabId = clickedId;
+            console.log(clickedId);
+            let targetTab = null;
+
+            const tabsElementsArr = tabs.querySelectorAll('.tab');
+            console.log(tabsElementsArr)
+            tabsElementsArr.forEach(element => {
+                if (element.id === clickedId) {
+                    element.classList.add('tapped');
+                } else {
+                    element.classList.remove('tapped');
+                }
+            });
+
+            for (let i = 0; i < tabsArray.length; i++) {
+                if (tabsArray[i].id === clickedId) {
+                    targetTab = tabsArray[i];
+                    console.log("Yes match id", targetTab);
+                    break;
+                }
+            }
+
+            if (targetTab) {
+                textArea.textContent = targetTab.content;
+            }
+
+            showTextAreaBtn.click();
+            requestAnimationFrame(() => {
+                const range = document.createRange();
+                const selection = window.getSelection();
+                range.selectNodeContents(textArea);
+                range.collapse(false);
+                selection.removeAllRanges();
+                selection.addRange(range);
+                textArea.focus();
+            });
+        })
+
+
+        function renderTabs(arr) {
+            tabs.innerHTML = '';
+            for (let i = 0; i < arr.length; i++) {
+                const div = document.createElement('div');
+                div.id = arr[i].id;
+                div.classList.add('tab');
+                div.textContent = arr[i].name;
+                tabs.appendChild(div);
+            }
+            clickTabById(currentActiveTabId);
+            setEditorState(currentEditorState);
+        }
+
+        function clickTabById(id) {
+            const allTabs = tabs.querySelectorAll('.tab');
+
+            for (let i = 0; i < allTabs.length; i++) {
+                if (allTabs[i].id === id) {
+                    allTabs[i].click();
+                }
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            parentIdentity = urlParams.get('parentIdentity');
+            layer = urlParams.get('layer');
+            type = urlParams.get('type');
+            console.log(`Ready to create the document for the layer: ${layer} and the parent ${parentIdentity} and the type of the document gonna be ${type}`);
+        })
+
+
+        initTextAreaEditor({
+            textArea,
+            bold,
+            italic,
+            underline,
+            colorname,
+            colourBtn,
+            fontSize,
+            setfont,
+            codeblock,
+            h1Btn,
+            olBtn,
+            ulBtn,
+            highlightColor,
+            highlightBtn,
+            noteBtn,
+            funfactBtn,
+            warningBtn,
+            lineBtn,
+            replaceThis,
+            replaceWith,
+            replaceAll,
+            saveTabContent: () => {
+                if (currentActiveTabId) {
+                    const currentTab = tabsArray.find(tab => tab.id === currentActiveTabId);
+                    if (currentTab) {
+                        currentTab.content = textArea.textContent;
+                    }
+                }
+            }
+        });
+        </script>
+    </body>
+</html>

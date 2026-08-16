@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            * {
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px;
+
+    background:
+        radial-gradient(circle at top left, #273c75, transparent 35%),
+        radial-gradient(circle at bottom right, #8c7ae6, transparent 35%),
+        #0b1020;
+
+    color: #f5f6fa;
+}
+
+
+/* Main title */
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 35px;
+
+    background: linear-gradient(
+        90deg,
+        #00d2ff,
+        #9c88ff,
+        #00d2ff
+    );
+
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* Cards */
+
+#encryptPage,
+#decryptPage {
+
+    max-width: 850px;
+    margin: auto;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 24px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35);
+}
+
+
+
+/* Tabs */
+
+.tabs {
+
+    display:flex;
+    justify-content:center;
+    gap:15px;
+
+    margin-bottom:30px;
+}
+
+
+.tabs button {
+
+    width:160px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#1e272e;
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+
+.tabs button:hover {
+
+    transform:translateY(-3px);
+
+    background:#485460;
+}
+
+
+.tab-active {
+
+    background:
+    linear-gradient(
+        135deg,
+        #00d2ff,
+        #9c88ff
+    ) !important;
+
+    color:white;
+}
+
+
+
+/* Inputs */
+
+input[type="file"],
+input[type="password"] {
+
+    width:100%;
+
+    margin-top:12px;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:none;
+
+    outline:none;
+
+    background:#192a56;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+
+input[type="password"]:focus {
+
+    box-shadow:
+    0 0 0 3px rgba(0,210,255,.4);
+
+}
+
+
+
+/* Text areas */
+
+textarea {
+
+    display:block;
+
+    width:100%;
+
+    min-height:230px;
+
+    margin-top:20px;
+
+    padding:18px;
+
+
+    resize:vertical;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+
+    background:
+    rgba(0,0,0,.35);
+
+
+    color:#dcdde1;
+
+
+    font-size:15px;
+
+    line-height:1.6;
+
+
+    outline:none;
+
+}
+
+
+textarea:focus {
+
+    border-color:#00d2ff;
+
+    box-shadow:
+    0 0 25px rgba(0,210,255,.25);
+
+}
+
+
+
+/* Buttons */
+
+button {
+
+    margin-top:15px;
+
+    padding:13px 24px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+
+    background:
+    linear-gradient(
+        135deg,
+        #00d2ff,
+        #9c88ff
+    );
+
+
+    color:white;
+
+
+    transition:.3s;
+
+}
+
+
+button:hover {
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(0,210,255,.3);
+
+}
+
+
+button:active {
+
+    transform:scale(.96);
+
+}
+
+
+
+/* Modal */
+
+.modal-overlay {
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:
+    rgba(0,0,0,.75);
+
+
+    backdrop-filter:blur(8px);
+
+    z-index:9999;
+
+}
+
+
+
+.modal-content {
+
+
+    width:420px;
+
+    padding:35px;
+
+
+    background:
+    linear-gradient(
+        145deg,
+        #192a56,
+        #273c75
+    );
+
+
+    border-radius:25px;
+
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.6);
+
+
+    animation:
+    popup .3s ease;
+
+}
+
+
+
+@keyframes popup {
+
+    from {
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to {
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+.modal-content h4 {
+
+    margin-top:0;
+
+    line-height:1.5;
+
+}
+
+
+
+/* Close button */
+
+#closeModal {
+
+    position:absolute;
+
+    top:15px;
+
+    right:18px;
+
+
+    background:none;
+
+    font-size:30px;
+
+    padding:0;
+
+}
+
+
+
+/* Vault section */
+
+#vaultContainer {
+
+    margin-top:30px;
+
+    padding:25px;
+
+
+    border-radius:20px;
+
+
+    background:
+    rgba(0,0,0,.25);
+
+
+    border:
+    1px solid rgba(255,255,255,.1);
+
+}
+
+
+
+/* Hidden */
+
+.hidden {
+
+    display:none !important;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:700px){
+
+    body {
+
+        padding:20px;
+
+    }
+
+
+    h1 {
+
+        font-size:28px;
+
+    }
+
+
+    #encryptPage,
+    #decryptPage {
+
+        padding:20px;
+
+    }
+
+}
+        </style>
+    </head>
+
+    <body>
+
+        <h1>Password Vault</h1>
+
+        <div class="tabs">
+            <button id="encryptTab" class="tab-active">Encrypt</button>
+            <button id="decryptTab">Decrypt</button>
+        </div>
+
+        <div id="encryptPage">
+            <label>Select a .txt file</label><br>
+            <input type="file" id="filePicker" accept=".txt">
+
+            <div id="fileInfo" style="margin-top:12px;"></div>
+
+            <textarea
+                id="showTxt"
+                placeholder="File contents will appear here..."
+                readonly>
+            </textarea>
+
+            <button id="encryptNow" class="hidden" style="margin-top:12px;">
+                Encode Now
+            </button>
+
+            <!-- Password Modal -->
+            <div id="addEncryptionPw" class="hidden modal-overlay">
+                <div class="modal-content">
+                    <button id="closeModal">&times;</button>
+                    <h4>
+                        This password will be required every time
+                        you decrypt this vault.
+                    </h4>
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Password"
+                        style="width:100%;padding:8px;">
+                    <input
+                        id="confirmPassword"
+                        type="password"
+                        placeholder="Confirm Password"
+                        style="width:100%;padding:8px;margin-top:10px;">
+                    <p id="note" style="color:red;">
+                        Remember this password carefully.
+                    </p>
+                    <div style="display:flex;justify-content:flex-end;gap:10px;">
+                        <button id="cancelEncrypt">
+                            Cancel
+                        </button>
+                        <button id="encrypt">
+                            Encrypt
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vaultContainer" class="hidden" style="margin-top:20px;">
+                <h2>Encrypted Vault</h2>
+                <textarea
+                    id="encryptedText"
+                    readonly
+                    placeholder="Encrypted vault will appear here...">
+                </textarea>
+                <button
+                    id="downloadVault"
+                    style="margin-top:12px;">
+                    Download Vault
+                </button>
+            </div>
+        </div>
+
+        <div id="decryptPage" class="hidden">
+            <h2>Decrypt Vault</h2>
+            <input
+                type="file"
+                id="vaultPicker"
+                accept=".vault"
+            >
+            <br><br>
+            <input
+                type="password"
+                id="decryptPassword"
+                placeholder="Vault password"
+            >
+            <button id="decryptButton" style="margin-left:8px;">
+                Decrypt
+            </button>
+            <textarea
+                id="decryptedText"
+                placeholder="Decrypted content">
+            </textarea>
+        </div>
+    </body>
+
+    <script>
+
+        const filePicker = document.getElementById("filePicker");
+const fileInfo = document.getElementById("fileInfo");
+const showTxt = document.getElementById("showTxt");
+
+const encryptNow = document.getElementById("encryptNow");
+
+const addEncryptionPw = document.getElementById("addEncryptionPw");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+const note = document.getElementById("note");
+
+const encrypt = document.getElementById("encrypt");
+const cancelEncrypt = document.getElementById("cancelEncrypt");
+const closeModal = document.getElementById("closeModal");
+
+const vaultContainer = document.getElementById("vaultContainer");
+const encryptedText = document.getElementById("encryptedText");
+const downloadVault = document.getElementById("downloadVault");
+
+const encryptTab = document.getElementById("encryptTab");
+const decryptTab = document.getElementById("decryptTab");
+const encryptPage = document.getElementById("encryptPage");
+const decryptPage = document.getElementById("decryptPage");
+const vaultPicker = document.getElementById("vaultPicker");
+const decryptPassword = document.getElementById("decryptPassword");
+const decryptButton = document.getElementById("decryptButton");
+const decryptedText = document.getElementById("decryptedText");
+
+let plainText = "";
+let encryptedVault = null;
+
+/* ======================================================
+   UI
+====================================================== */
+
+function resetModal() {
+    password.value = "";
+    confirmPassword.value = "";
+    note.textContent = "Remember this password carefully.";
+}
+
+function showModal() {
+    resetModal();
+    addEncryptionPw.classList.remove("hidden");
+    password.focus();
+}
+
+function hideModal() {
+    resetModal();
+    addEncryptionPw.classList.add("hidden");
+}
+
+function clearPlainText() {
+    plainText = "";
+    showTxt.value = "";
+    filePicker.value = "";
+    fileInfo.textContent = "";
+    encryptNow.classList.add("hidden");
+}
+
+function showEncryptedVault(data) {
+    encryptedVault = data;
+    encryptedText.value = data;
+    vaultContainer.classList.remove("hidden");
+}
+
+function resetVault() {
+    encryptedVault = null;
+    encryptedText.value = "";
+    vaultContainer.classList.add("hidden");
+}
+
+/* ======================================================
+   FILE
+====================================================== */
+
+function loadFile(file) {
+
+    resetVault();
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+        plainText = reader.result;
+
+        showTxt.value = plainText;
+
+        fileInfo.textContent =
+            `${file.name} (${Math.ceil(file.size / 1024)} KB)`;
+
+        encryptNow.classList.remove("hidden");
+    };
+
+    reader.onerror = () => {
+
+        plainText = "";
+
+        showTxt.value = "";
+
+        fileInfo.textContent = "Unable to read file.";
+
+        encryptNow.classList.add("hidden");
+    };
+
+    reader.readAsText(file);
+}
+
+/* ======================================================
+   VALIDATION
+====================================================== */
+
+function validatePassword() {
+
+    if (password.value.length < 8) {
+
+        note.textContent =
+            "Password must contain at least 8 characters.";
+
+        return false;
+    }
+
+    if (password.value !== confirmPassword.value) {
+
+        note.textContent =
+            "Passwords do not match.";
+
+        return false;
+    }
+
+    return true;
+}
+
+/* ======================================================
+   ENCRYPTION
+====================================================== */
+
+async function encryptVault() {
+
+    const encoder = new TextEncoder();
+
+    /* Password → Bytes */
+
+    const passwordBytes =
+        encoder.encode(password.value);
+
+    /* Random salt */
+
+    const salt =
+        crypto.getRandomValues(
+            new Uint8Array(16)
+        );
+
+    /* Import password */
+
+    const keyMaterial =
+        await crypto.subtle.importKey(
+            "raw",
+            passwordBytes,
+            "PBKDF2",
+            false,
+            ["deriveKey"]
+        );
+
+    /* Derive AES key */
+
+    const aesKey =
+        await crypto.subtle.deriveKey(
+            {
+                name: "PBKDF2",
+                salt,
+                iterations: 600000,
+                hash: "SHA-256"
+            },
+            keyMaterial,
+            {
+                name: "AES-GCM",
+                length: 256
+            },
+            false,
+            ["encrypt", "decrypt"]
+        );
+
+    console.log(aesKey);
+
+
+    // Generate a random IV
+const iv = crypto.getRandomValues(new Uint8Array(12));
+
+// Convert plaintext to bytes
+const plainBytes = encoder.encode(plainText);
+
+// Encrypt
+const cipherBuffer = await crypto.subtle.encrypt(
+    {
+        name: "AES-GCM",
+        iv: iv
+    },
+    aesKey,
+    plainBytes
+);
+
+// Convert to Uint8Array
+// Convert to Uint8Array
+const cipherBytes = new Uint8Array(cipherBuffer);
+
+/* ===========================================
+   Build the .vault file
+=========================================== */
+
+const vault = new Uint8Array(
+    33 + cipherBytes.length
+);
+
+// Magic: PVLT
+vault.set([80, 86, 76, 84], 0);
+
+// Version
+vault[4] = 1;
+
+// Salt
+vault.set(salt, 5);
+
+// IV
+vault.set(iv, 21);
+
+// Ciphertext
+vault.set(cipherBytes, 33);
+
+return vault;
+
+}
+
+/* ======================================================
+   DECRYPTION
+====================================================== */
+
+async function decryptVault(vaultBytes, passwordString) {
+    const decoder = new TextDecoder();
+
+    if (vaultBytes.length < 33) {
+        return null;
+    }
+
+    const magic = String.fromCharCode(
+        vaultBytes[0],
+        vaultBytes[1],
+        vaultBytes[2],
+        vaultBytes[3]
+    );
+
+    if (magic !== "PVLT" || vaultBytes[4] !== 1) {
+        return null;
+    }
+
+    const salt = vaultBytes.slice(5, 21);
+    const iv = vaultBytes.slice(21, 33);
+    const cipherBytes = vaultBytes.slice(33);
+
+    const encoder = new TextEncoder();
+    const passwordBytes = encoder.encode(passwordString);
+
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        passwordBytes,
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+    );
+
+    const aesKey = await crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt,
+            iterations: 600000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        {
+            name: "AES-GCM",
+            length: 256
+        },
+        false,
+        ["decrypt"]
+    );
+
+    try {
+        const decryptedBuffer = await crypto.subtle.decrypt(
+            {
+                name: "AES-GCM",
+                iv
+            },
+            aesKey,
+            cipherBytes
+        );
+
+        return decoder.decode(decryptedBuffer);
+    } catch (error) {
+        return null;
+    }
+}
+
+/* ======================================================
+   EVENTS
+====================================================== */
+
+filePicker.addEventListener("change", () => {
+
+    const file = filePicker.files[0];
+
+    if (!file) {
+
+        clearPlainText();
+
+        return;
+    }
+
+    loadFile(file);
+
+});
+
+encryptNow.addEventListener("click", showModal);
+
+cancelEncrypt.addEventListener("click", hideModal);
+
+closeModal.addEventListener("click", hideModal);
+
+encrypt.addEventListener("click", async () => {
+
+    if (!validatePassword())
+        return;
+
+    const vault = await encryptVault();
+
+    encryptedVault = vault;
+
+    encryptedText.value =
+        `${vault.length} bytes encrypted`;
+
+    vaultContainer.classList.remove("hidden");
+
+    clearPlainText();
+
+    hideModal();
+
+});
+
+encryptTab.addEventListener("click", () => {
+    encryptTab.classList.add("tab-active");
+    decryptTab.classList.remove("tab-active");
+    encryptPage.classList.remove("hidden");
+    decryptPage.classList.add("hidden");
+});
+
+decryptTab.addEventListener("click", () => {
+    decryptTab.classList.add("tab-active");
+    encryptTab.classList.remove("tab-active");
+    decryptPage.classList.remove("hidden");
+    encryptPage.classList.add("hidden");
+});
+
+decryptButton.addEventListener("click", async () => {
+    const file = vaultPicker.files[0];
+
+    if (!file) {
+        decryptedText.value = "Please select a .vault file.";
+        return;
+    }
+
+    if (!decryptPassword.value) {
+        decryptedText.value = "Please enter the vault password.";
+        return;
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+
+    try {
+        const decrypted = await decryptVault(
+            new Uint8Array(arrayBuffer),
+            decryptPassword.value
+        );
+
+        decryptedText.value =
+            decrypted ?? "Wrong password or corrupted vault.";
+    }
+    catch (error) {
+        decryptedText.value =
+            "Decryption failed.";
+    }
+});
+
+downloadVault.addEventListener("click", () => {
+
+    if (!encryptedVault)
+        return;
+
+    const blob = new Blob(
+        [encryptedVault],
+        {
+            type: "application/octet-stream"
+        }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "passwords.vault";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+});
+    </script>
+
+</html>

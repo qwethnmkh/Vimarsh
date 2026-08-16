@@ -1,0 +1,233 @@
+.preview {
+                font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                line-height: 1.8;
+                color: #1f2937;
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 50px 40px;
+                background: #ffffff;
+            }
+
+            /* ==================== HEADINGS ==================== */
+            .preview h1 {
+                font-size: 2.8rem;
+                font-weight: 750;
+                color: #0f172a;
+                margin: 2.2em 0 0.8em 0;
+                padding-bottom: 0.6rem;
+                border-bottom: 4px solid #334155;
+                letter-spacing: -0.04em;
+                line-height: 1.1;
+            }
+
+            .preview h2 {
+                font-size: 2.1rem;
+                font-weight: 700;
+                color: #1e2937;
+                margin: 2em 0 0.7em 0;
+                position: relative;
+            }
+
+            .preview h2::before {
+                content: '';
+                position: absolute;
+                left: -24px;
+                top: 0.4em;
+                width: 8px;
+                height: 8px;
+                background: #64748b;
+                border-radius: 50%;
+            }
+
+            .preview h3 {
+                font-size: 1.75rem;
+                font-weight: 680;
+                color: #334155;
+                margin: 1.8em 0 0.6em 0;
+            }
+
+            .preview h4 {
+                font-size: 1.45rem;
+                font-weight: 650;
+                color: #475569;
+                margin: 1.6em 0 0.5em 0;
+            }
+
+            .preview h5, .preview h6 {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #64748b;
+                margin: 1.4em 0 0.5em 0;
+            }
+
+            /* ==================== TEXT & PARAGRAPHS ==================== */
+            .preview p {
+                margin: 1.25em 0;
+                font-size: 1.1rem;
+                color: #334155;
+            }
+
+            .preview strong, .preview b {
+                color: #1e2937;
+                font-weight: 700;
+            }
+
+            .preview em, .preview i {
+                color: #475569;
+            }
+
+            /* ==================== BLOCKS & QUOTES ==================== */
+            .preview blockquote {
+                border-left: 5px solid #64748b;
+                padding-left: 1.8rem;
+                margin: 2.2em 0;
+                color: #475569;
+                font-style: italic;
+                background: #f8fafc;
+                padding: 1.4rem 2rem;
+                border-radius: 8px;
+            }
+
+            /* ==================== CODE BLOCKS (Enhanced) ==================== */
+            .preview pre {
+                background: #0f172a;
+                color: #e2e8f0;
+                padding: 1.8rem 2rem;
+                border-radius: 14px;
+                overflow-x: auto;
+                margin: 2.4em 0;
+                box-shadow: 0 10px 20px -5px rgb(15 23 42 / 0.3);
+                border: 1px solid #1e2937;
+                font-size: 0.97rem;
+                line-height: 1.7;
+            }
+
+            .preview code {
+                font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+                font-size: 0.95rem;
+                line-height: 1.65;
+            }
+
+            .preview .code-keyword { color: #c084fc; font-weight: 600; }
+            .preview .code-function { color: #60a5fa; }
+            .preview .code-variable { color: #f472b6; }
+            .preview .code-string { color: #4ade80; }
+            .preview .code-operator { color: #67e8f9; }
+
+            /* ==================== CUSTOM BLOCKS ==================== */
+            .preview .note, 
+            .preview .funfact, 
+            .preview .warning {
+                padding: 1.8rem 2rem;
+                margin: 2.4em 0;
+                border-radius: 14px;
+                border-left: 7px solid;
+                box-shadow: 0 8px 15px -3px rgb(0 0 0 / 0.1);
+            }
+
+            .preview .note {
+                background: #fffbeb;
+                border-color: #f59e0b;
+                color: #78350f;
+            }
+
+            .preview .funfact {
+                background: #ecfdf5;
+                border-color: #10b981;
+                color: #064e3b;
+            }
+
+            .preview .warning {
+                background: #fef2f2;
+                border-color: #ef4444;
+                color: #7f1d1d;
+            }
+
+            .preview .code-word {
+                background: #000;
+                color: lime;
+                border-right: 1.3px solid #6d6d6d;
+                border-bottom: 1.3px solid #6d6d6d;
+                border-radius: 5px;
+                padding-left: 5px;
+                padding-right: 5px;
+                font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+            }
+
+            /* ==================== TABLES ==================== */
+            .preview table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 2.8em 0;
+                background: white;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            }
+
+            .preview th {
+                background: #1e2937;
+                color: white;
+                padding: 18px 22px;
+                text-align: left;
+                font-weight: 600;
+                font-size: 1.02rem;
+            }
+
+            .preview td {
+                padding: 18px 22px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .preview tr:last-child td {
+                border-bottom: none;
+            }
+
+            .preview tr:nth-child(even) {
+                background: #f8fafc;
+            }
+
+            /* ==================== LISTS ==================== */
+            .preview ul, 
+            .preview ol {
+                margin: 1.2em 0;
+                padding-left: 2.2rem;
+            }
+
+            .preview li {
+                margin-bottom: 0.45em;        /* Much tighter */
+                line-height: 1.7;
+            }
+
+            .preview li:last-child {
+                margin-bottom: 0;
+            }
+
+            .preview ul { 
+                list-style-type: disc; 
+            }
+
+            .preview ol { 
+                list-style-type: decimal; 
+            }
+            /* ==================== MISC ==================== */
+            .preview hr {
+                border: none;
+                height: 3px;
+                background: linear-gradient(to right, #e2e8f0, #94a3b8, #e2e8f0);
+                margin: 3.5em 0;
+                border-radius: 9999px;
+            }
+
+            .preview span[style*="background-color"] {
+                padding: 2px 7px;
+                border-radius: 5px;
+            }
+
+            /* Small responsiveness */
+            @media (max-width: 768px) {
+                .preview {
+                    padding: 30px 20px;
+                }
+                .preview h1 { font-size: 2.4rem; }
+            }
