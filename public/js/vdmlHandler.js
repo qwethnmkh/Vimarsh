@@ -419,7 +419,7 @@ export function fillCommonElements(rawText) {
         if (rawText[state.index] !== "{") return null;
 
         //If the current index is "{", then continue
-        let fullele = ''; //e.g, {h1}, {p}, {div}
+        let fullele = ''; //e.g, {h1 id="1234"}, {p class='description'}, {div}
         for (let i = state.index; i < rawText.length; i++) {
             fullele += rawText[i];
             if (rawText[i] === "}") break;

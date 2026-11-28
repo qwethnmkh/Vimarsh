@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Vimarsh admin documentation team</title>
+        <title>Vimarsh Exploration Page</title>
     </head>
         <!-- Local Prism.js -->
     <link href="/css/prism.css" rel="stylesheet" />
@@ -54,211 +54,22 @@
                 <!--With a search logo 🔍 beside the input box. Look like the part of the input box.-->
             </div>
         </div>
-        <div class="feed-area">
-            <div class="first-feed">
-                <!--This is the feed area where the available fields are listed by searching the database. Like coding & programming field and the maths field-->
-            </div>
-    
-            <div class="second-feed hidden">
-                <!--This is the second field layer where the domains of selected field are shown. If user choosed the coding, programming field, the data will be fetched under that topic Such as js, html, css, c++, python, c#, java, php, rust, etc...-->
+        <div class="contentContainer">
+            <div class="modeTab">
+                <div class="mode" id="freeSurfing"></div>
+                <div class="mode" id="structuredSurfing"></div>
             </div>
 
-            <div class="third-feed hidden">
-                <!--This is the final layer of the field where the frameworks and the topics under the selected topic are shown. Such as node js, express, handlebars, mongoose and the other frameworks like the ejs and jsx if the user is choosed the javascript domain.-->
-                <div class="tab" id="topic-tab">Topics</div>
-                <div class="tab" id="frameworks-tab">Libraries and Frameworks</div>
-                <div class="contentArea"></div>
+            <div class="feedArea"></div>
+            <div class="myOptions">
+                <div class="optionBtn" id="createDocumentBtn"></div>
+                <!-- Other buttons goes here in future. -->
             </div>
-
-            <div class="fourth-feed hidden">
-                <div class="documentsUnderTopic">Documents</div>
-
-            </div>
-            
-            <div class="read-area hidden">
-                <div class="tabs"><!--Thel available tabs for the current document. Especially the sub topics--></div>
-                <div class="documentView preview"><!--This is where the actual documents are shown.--></div>
-                <div class="controls">
-                    <button id="exit">Exit</button>
-                    <button id="back">Back</button>
-                    <p id="topicName"></p>
-                    <button id="next">Next</button>
-                </div>
-            </div>
-
-        </div>
-        <div class="controls">
-            <button id="createField">+Field</button>
-            <button id="editField">Edit field</button>
-            <button id="createTechnology">+Technology</button>
-            <button id="editTechnology">Edit Technology</button>
-            <button id="createDoc">+Doc</button>
-            <button id="editDocument">Edit Document</button>
-            <button id="createFram">+Framework</button>
-            <button id="editFramework">Edit Framework</button>
-            <button id="deleteDoc">-Delete</button>
-            <button id="select">*Select</button>
         </div>
 
         <script type="module" src="/js/corefeed.js"></script>
         <script type="module">
-    const feedArea = document.querySelector('.feed-area');
-
-    const createFieldBtn = document.getElementById('createField');
-    const editFieldBtn = document.getElementById('editField');
-
-    const createTechnologyBtn = document.getElementById('createTechnology');
-    const editTechnologyBtn = document.getElementById('editTechnology');
-
-    const createDocBtn = document.getElementById('createDoc');
-    const editDocumentBtn = document.getElementById('editDocument');
-
-    const createFramBtn = document.getElementById('createFram')
-    const editFrameworkBtn = document.getElementById('editFramework');
-
-    const deleteDocBtn = document.getElementById('deleteDoc'); 
-    const selectBtn = document.getElementById('select');
-
-    import { currentLayer } from '/js/corefeed.js';
-
-    let selectMode = false;
-    let selectedElements = [];
-
-    // Trigger initial load alignment
-    document.addEventListener('DOMContentLoaded', () => {
-        feedArea.click();
-    });
-
-    // Handle Select Button Toggling
-    selectBtn.addEventListener('click', () => {
-        if (selectMode === false) {
-            selectMode = true;
-            selectBtn.classList.add('clicked');
-            return;
-        }
-
-        selectMode = false;
-        selectBtn.classList.remove('clicked');
-        
-        const selectors = ['.field', '.technology', '.document', '.framework'];
-        selectors.forEach(selector => {
-            document.querySelectorAll(selector).forEach(el => el.classList.remove('clicked'));
-        });
-
-        selectedElements.length = 0;
-    });
-
-    /* ==================== PHASE 1: CAPTURING ==================== */
-    // Keep this in the capturing phase (true) ONLY to block events during selection mode
-    feedArea.addEventListener('click', (event) => {
-        if (selectMode) {
-            const fieldClick = event.target.closest('.field');
-            const technologyClick = event.target.closest('.technology');
-            const documentClick = event.target.closest('.document');
-            const frameworkClick = event.target.closest('.framework');
-
-            const clickedItem = fieldClick || technologyClick || documentClick || frameworkClick;
             
-            if (!clickedItem) {
-                selectBtn.click();
-                return;
-            }
-
-            event.stopPropagation();
-            event.stopImmediatePropagation();
-            event.preventDefault();
-
-            const id = clickedItem.getAttribute('data-id');
-
-            if (clickedItem.classList.contains('clicked')) {
-                clickedItem.classList.remove('clicked');
-                const index = selectedElements.indexOf(id);
-                if (index > -1) selectedElements.splice(index, 1);
-            } else {
-                clickedItem.classList.add('clicked');
-                selectedElements.push(id);
-            }
-
-            console.log("Currently Selected IDs:", selectedElements);
-        }
-    }, true);
-
-    /* ==================== PHASE 2: DEFERRED BUBBLING ==================== */
-    // Run button adjustments AFTER corefeed.js has updated the layer status
-    feedArea.addEventListener('click', () => {
-        if (!selectMode) {
-            // setTimeout pushes execution to the next event loop tick
-            setTimeout(() => {
-                
-                // Ensure we read the value correctly whether it's a number or string
-                const normalizedLayer = currentLayer !== null ? Number(currentLayer) : 0;
-
-                if (normalizedLayer === 0) {
-                    createTechnologyBtn.classList.add('hidden');
-                    createDocBtn.classList.add('hidden');
-                    createFramBtn.classList.add('hidden');
-                    editTechnologyBtn.classList.add('hidden');
-                    editDocumentBtn.classList.add('hidden');
-                    editFrameworkBtn.classList.add('hidden');
-
-                    createFieldBtn.classList.remove('hidden');
-                    editFieldBtn.classList.remove('hidden');
-
-                } else if (normalizedLayer === 1) {
-                    createFieldBtn.classList.add('hidden');
-                    createDocBtn.classList.add('hidden');
-                    createFramBtn.classList.add('hidden');
-                    editFieldBtn.classList.add('hidden');
-                    editDocumentBtn.classList.add('hidden');
-                    editFrameworkBtn.classList.add('hidden');
-
-                    createTechnologyBtn.classList.remove('hidden');
-                    editTechnologyBtn.classList.remove('hidden');
-
-                } else if (normalizedLayer === 2) {
-                    createFieldBtn.classList.add('hidden');
-                    createTechnologyBtn.classList.add('hidden');
-                    editFieldBtn.classList.add('hidden');
-                    editTechnologyBtn.classList.add('hidden');
-
-                    createDocBtn.classList.remove('hidden');
-                    createFramBtn.classList.remove('hidden');
-                    editDocumentBtn.classList.remove('hidden');
-                    editFrameworkBtn.classList.remove('hidden');
-                    
-                } else if (normalizedLayer === 3) {
-
-                    createFieldBtn.classList.add('hidden');
-                    createTechnologyBtn.classList.add('hidden');
-                    editFieldBtn.classList.add('hidden');
-                    editTechnologyBtn.classList.add('hidden');
-                    createDocBtn.classList.add('hidden');
-                    createFramBtn.classList.add('hidden');
-                    editDocumentBtn.classList.add('hidden');
-                    editFrameworkBtn.classList.add('hidden');
-                    deleteDocBtn.classList.add('hidden');
-                    selectBtn.classList.add('hidden');
-
-                }
-            }, 0);
-        }
-    });
-
-    // Create Document Routing Action
-    createDocBtn.addEventListener('click', async () => {
-        const parentIdentity = feedArea.getAttribute('data-parentIdentity');
-        const layer = feedArea.getAttribute('data-layer');
-        const type = feedArea.getAttribute('data-type');
-
-        if (!parentIdentity || !layer || !type) {
-            alert("Target position not found.");
-            return;
-        }
-
-        
-
-        window.location.href = `/checkEligibility?parentIdentity=${parentIdentity}&layer=${layer}&type=${type}&action=create`;
-    });
-</script>
+        </script>
     </body>
 </html>
